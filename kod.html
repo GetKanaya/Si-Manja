@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Penjana kod Premium</title>
+<style>
+@font-face{font-family:Fredoka;font-weight:600;src:url(fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-800.woff2) format('woff2')}
+:root{--bg:#FFF8F3;--card:#fff;--ink:#4A2622;--muted:#6B5A57;--soft:#FFE4D9;--acc:#FFA894;--line:#F2E1D9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font:600 26px Fredoka,Nunito,sans-serif;margin:0 0 4px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(120,80,70,.09)}
+label{display:block;font-weight:800;font-size:14px;margin:0 2px 6px}
+input,textarea{width:100%;font:700 16px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{font:700 13px ui-monospace,Menlo,monospace;word-break:break-all}
+button{font:800 16px Nunito,system-ui,sans-serif;border:0;border-radius:16px;padding:14px;width:100%;margin-top:10px;background:var(--acc);color:var(--ink);cursor:pointer}
+button.soft{background:var(--soft)}
+.out{background:var(--soft);border-radius:14px;padding:12px;font:700 13px ui-monospace,Menlo,monospace;word-break:break-all;margin-top:10px}
+.ok{color:#17805F}.bad{color:#B3261E}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.row input{width:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>🔑 Penjana kod Premium</h1>
+<p class="muted">Untuk pemilik Si Manja sahaja. Page ni tak simpan apa-apa di internet. Kunci rahsia hanya disimpan dalam pelayar ini (kalau anda pilih).</p>
+
+<div class="card" id="keyCard">
+  <label for="key">1. Kunci rahsia (sekali sahaja)</label>
+  <textarea id="key" rows="4" placeholder='Tampal isi fail "SIMPAN-RAHSIA-kunci-premium-si-manja.txt" di sini'></textarea>
+  <div class="row"><input type="checkbox" id="remember" checked><label for="remember" style="margin:0">Ingat kunci dalam pelayar ini</label></div>
+  <p class="muted" id="keyState" style="margin-top:8px"></p>
+  <button class="soft" id="forget" hidden>Lupakan kunci dari pelayar ini</button>
+</div>
+
+<div class="card">
+  <label for="email">2. Email pembeli (sama seperti dalam email resit)</label>
+  <input type="email" id="email" inputmode="email" placeholder="ibu@contoh.com">
+  <button id="gen">Jana kod</button>
+  <div id="result" hidden>
+    <div class="out" id="code"></div>
+    <p class="muted" id="check" style="margin-top:8px"></p>
+    <button class="soft" id="copy">Salin kod</button>
+    <button id="reply">✉️ Tulis email balasan kepada pembeli</button>
+  </div>
+</div>
+
+<p class="muted">Ingat: semak duit dah masuk ke akaun dulu sebelum hantar kod. Kod hanya berfungsi dengan email yang anda taip di atas.</p>
+</main>
+<script>
+'use strict';
+const PUB={kty:'EC',crv:'P-256',x:'KiOMzqHLTz_y40THs7UfJtZaP1FjjqjRMYZsEZIqok4',y:'yvR3laKL3oi0aR30UdqD8kYSwcTq1A-HMUfs7bnAt0g'};
+const $=s=>document.querySelector(s);
+const norm=e=>String(e||'').trim().toLowerCase();
+const b64url=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+let stored=null;try{stored=localStorage.getItem('simanja-admin-key')}catch(e){}
+function showKeyState(){
+  if(stored){$('#key').value='';$('#key').placeholder='✓ Kunci dah disimpan dalam pelayar ini';$('#keyState').textContent='Kunci sedia digunakan.';$('#forget').hidden=false}
+  else{$('#keyState').textContent='';$('#forget').hidden=true}
+}
+showKeyState();
+$('#forget').onclick=()=>{try{localStorage.removeItem('simanja-admin-key')}catch(e){}stored=null;$('#key').placeholder='Tampal isi fail kunci rahsia di sini';showKeyState()};
+async function getKey(){
+  const raw=$('#key').value.trim()||stored;if(!raw)throw new Error('Tampal kunci rahsia dulu.');
+  let jwk;try{jwk=JSON.parse(raw)}catch(e){throw new Error('Kunci tak sah. Pastikan anda tampal semua isi fail.')}
+  if(!jwk.d||jwk.x!==PUB.x||jwk.y!==PUB.y)throw new Error('Kunci ini bukan kunci Si Manja.');
+  const key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  if($('#key').value.trim()&&$('#remember').checked){try{localStorage.setItem('simanja-admin-key',raw);stored=raw}catch(e){}showKeyState()}
+  return key;
+}
+$('#gen').onclick=async()=>{
+  const email=norm($('#email').value);
+  if(!/^\S+@\S+\.\S+$/.test(email))return alert('Masukkan email pembeli yang betul.');
+  try{
+    if(!window.crypto?.subtle)throw new Error('Pelayar ini tak sokong. Buka page ini dalam Chrome atau Safari terkini (melalui https).');
+    const key=await getKey();
+    const msg=new TextEncoder().encode('simanja-premium:v1:'+email);
+    const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,msg);
+    const code='SM1-'+b64url(sig);
+    const pub=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,sig,msg);
+    $('#code').textContent=code;$('#result').hidden=false;
+    $('#check').innerHTML=ok?'<span class="ok">✓ Kod disemak dan sah untuk '+email.replace(/</g,'&lt;')+'</span>':'<span class="bad">✗ Kod gagal disemak. Jangan hantar.</span>';
+    $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#copy').textContent='✓ Disalin'}catch(e){alert(code)}};
+    $('#reply').onclick=()=>{
+      const body=['Terima kasih kerana membeli Si Manja Premium! 💛','','Cara aktifkan:','1. Buka Si Manja → Tetapan → Dapatkan Premium → Saya dah ada kod','2. Masukkan email: '+email,'3. Salin dan tampal kod di bawah:','',code,'','Kalau tukar telefon, guna email dan kod yang sama.','','Salam sayang,','Si Manja by GetKanaya'].join('\n');
+      location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Kod Si Manja Premium anda')+'&body='+encodeURIComponent(body);
+    };
+  }catch(e){alert(e.message||'Ralat. Cuba lagi.')}
+};
+</script>
+</body>
+</html>
