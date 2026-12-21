@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Si Manja</title>
+<meta name="description" content="Si Manja by GetKanaya: rekod susu, lampin, tidur dan detik manis si kecil. Data kekal dalam telefon anda.">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Si Manja">
+<script>
+/* apply saved theme before first paint, to avoid a flash */
+try{var p=JSON.parse(localStorage.getItem('simanja-look')||'{}'),st=p.style||'peach',md=p.mode||'light',dk=md==='dark'||(md==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.style=st;if(dk)document.documentElement.dataset.dark='1';if(p.lang)document.documentElement.lang=p.lang}catch(e){}
+</script>
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format('woff2')}
+
+/* ---------- 4 themes x light/dark (all text pairs checked at 4.5:1 or more) ---------- */
+:root,[data-style="peach"]{--bg:#FFF8F3;--card:#FFFFFF;--ink:#4A2622;--muted:#6B5A57;--soft:#FFE4D9;--acc:#FFA894;--on:#4A2622;--line:#F2E1D9;--warn:#FDE1E1}
+[data-style="sky"]{--bg:#F3F8FD;--card:#FFFFFF;--ink:#1E3550;--muted:#5A6673;--soft:#DDEEFC;--acc:#93C8F2;--on:#1E3550;--line:#DCE8F3;--warn:#FDE1E1}
+[data-style="mint"]{--bg:#F2FAF7;--card:#FFFFFF;--ink:#163D33;--muted:#566660;--soft:#D8F3EA;--acc:#86D9BF;--on:#163D33;--line:#D7EDE5;--warn:#FDE1E1}
+[data-style="lav"]{--bg:#F7F4FE;--card:#FFFFFF;--ink:#2E2152;--muted:#6A6180;--soft:#ECE6FD;--acc:#C6B4F8;--on:#2E2152;--line:#E4DDF6;--warn:#FDE1E1}
+[data-dark][data-style="peach"],[data-dark]:not([data-style]){--bg:#211A1C;--card:#2E2427;--ink:#F6EAE6;--muted:#BBA9AB;--soft:#46302E;--acc:#FFA894;--on:#3A1C17;--line:#45363A;--warn:#4E2A2E}
+[data-dark][data-style="sky"]{--bg:#151C25;--card:#1F2834;--ink:#E8F1FA;--muted:#A6B4C3;--soft:#263B52;--acc:#93C8F2;--on:#14263A;--line:#2E3B4B;--warn:#4E2A2E}
+[data-dark][data-style="mint"]{--bg:#141F1C;--card:#1D2B27;--ink:#E6F5F0;--muted:#A3BAB2;--soft:#23443A;--acc:#86D9BF;--on:#0F2E25;--line:#2C3D38;--warn:#4E2A2E}
+[data-dark][data-style="lav"]{--bg:#1B1726;--card:#262035;--ink:#F0EBFC;--muted:#B3AACA;--soft:#3A2F5C;--acc:#C6B4F8;--on:#231845;--line:#382F4D;--warn:#4E2A2E}
+:root{--shadow:0 6px 20px rgba(120,80,70,.09);--r:22px;color-scheme:light}
+[data-dark]{--shadow:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,ui-rounded,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0;letter-spacing:.2px}
+p{margin:0}
+.muted{color:var(--muted)}.center{text-align:center}
+.greet{margin:2px 4px 12px;color:var(--muted);font-weight:700}
+.page-title{font-size:26px;margin:4px 4px 14px}
+
+/* hero */
+.hero{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:28px;padding:14px 16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:var(--acc);opacity:.22}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:34px;flex:none;border:3px solid var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.sm{width:44px;height:44px;font-size:24px;box-shadow:none;border-width:2px;background:var(--soft)}
+.hero .hn{min-width:0;flex:1;position:relative;z-index:1}
+.hero h1{font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.hero .avatar{cursor:pointer;position:relative;z-index:1}
+.hero p{margin-top:2px;color:var(--muted);font-weight:700}
+.chip{margin-left:auto;border:0;background:var(--card);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;position:relative;z-index:1;flex:none}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 10px}
+.stat{background:var(--card);border-radius:20px;padding:12px 11px;box-shadow:var(--shadow);min-width:0}
+.stat small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.stat b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:17px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.todayline{margin:0 4px 6px;color:var(--muted);font-weight:700;font-size:14px}
+.todayline b{color:var(--ink)}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 10px}
+.sec-title h2{font-size:18px}
+.link{border:0;background:var(--soft);color:var(--ink);font-weight:800;padding:9px 14px;border-radius:999px;font-size:14px}
+.link.plain{background:none;text-decoration:underline;text-underline-offset:3px}
+
+/* sleep estimate */
+.est{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);width:100%;border:0;text-align:left;margin-bottom:6px;color:var(--ink)}
+.est .ic{width:44px;height:44px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:22px;flex:none}
+.est .txt{flex:1;min-width:0}
+.est small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
+.est b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:18px}
+.est .free{font-size:11px;font-weight:800;background:var(--soft);border-radius:99px;padding:3px 8px;flex:none}
+
+/* tiles */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:0;background:var(--card);border-radius:var(--r);padding:14px 6px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .12s;position:relative;min-width:0;color:var(--ink)}
+.tile:active{transform:scale(.95)}
+.tile .ic{width:54px;height:54px;border-radius:19px;background:var(--soft);display:grid;place-items:center;font-size:28px}
+.tile .lbl{font-weight:800;font-size:13.5px;line-height:1.2;text-align:center}
+.tile .lock{position:absolute;top:8px;right:8px;font-size:12px;background:var(--soft);border-radius:99px;padding:2px 5px;line-height:1.3}
+.tile.running::after{content:"";position:absolute;top:11px;right:11px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--soft);animation:blink 1.4s infinite}
+.tile.add{box-shadow:none;background:transparent;border:2px dashed var(--line)}
+.tile.add .ic{background:transparent;font-size:24px;color:var(--muted)}
+.tile.add .lbl{color:var(--muted)}
+.run{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--soft);border-radius:20px;padding:12px 14px;margin:10px 0 0;text-align:left;color:var(--ink)}
+.run .ic{font-size:26px}
+.run b{display:block}.run small{color:var(--muted);font-weight:700}
+.run .clock{margin-left:auto;font-family:Fredoka,Nunito,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+@keyframes blink{50%{opacity:.25}}
+
+/* cards */
+.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h2{font-size:17px;margin-bottom:4px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:20px;padding:14px;margin-top:14px}
+.notice .ic{font-size:26px;line-height:1}
+.notice b{display:block}.notice p{font-size:14px;color:var(--muted);font-weight:700;margin-top:2px}
+[data-dark] .notice p,[data-dark] .hero p,[data-dark] .run small{color:var(--ink);opacity:.85}
+.notice .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:18px;padding:15px 18px;font-weight:800;font-size:16px;background:var(--acc);color:var(--on);transition:transform .12s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.block{width:100%;margin-top:10px}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn.small{padding:9px 14px;font-size:14px;border-radius:14px}
+.btn.danger{background:var(--warn);color:var(--ink)}
+
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;max-width:560px;margin:0 auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.05)}
+#nav[hidden]{display:none}
+#nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:800;color:var(--muted);padding:6px 8px;border-radius:16px;min-width:68px}
+#nav button span{font-size:22px;filter:grayscale(.7);opacity:.65}
+#nav button.on{color:var(--ink);background:var(--soft)}
+#nav button.on span{filter:none;opacity:1}
+
+/* sheet */
+#sheetWrap{position:fixed;inset:0;z-index:50;pointer-events:none}
+#backdrop{position:absolute;inset:0;background:rgba(40,20,25,.4);opacity:0;transition:opacity .25s}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:30px 30px 0 0;max-height:90vh;max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;padding:8px 18px calc(26px + env(safe-area-inset-bottom))}
+#sheetWrap.open{pointer-events:auto}
+#sheetWrap.open #backdrop{opacity:1}
+#sheetWrap.open #sheet{transform:none;visibility:visible;transition-delay:0s}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sh-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh-head .ic{width:46px;height:46px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:24px;flex:none}
+.sh-head h2{font-size:21px;flex:1}
+.x{border:0;background:var(--card);width:42px;height:42px;border-radius:50%;font-size:16px;color:var(--muted);flex:none}
+.back{border:0;background:none;color:var(--muted);font-weight:800;padding:4px 0;margin-bottom:6px}
+
+/* form */
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-weight:800;font-size:14px;margin:0 2px 6px}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=datetime-local],textarea,select{width:100%;font:700 16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none;min-height:50px}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:0}
+.unit{position:relative}
+.unit input{padding-right:64px}
+.unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;color:var(--muted);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills.sm{margin-top:8px}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:800;font-size:15px;color:var(--ink)}
+.pills.sm .pill{padding:8px 14px;font-size:14px}
+.pill.on{background:var(--soft);border-color:var(--acc)}
+.photo{border:2px dashed var(--line);border-radius:18px;min-height:110px;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--card)}
+.photo em{font-style:normal;font-weight:800;color:var(--muted)}
+.photo img{width:100%;max-height:260px;object-fit:cover;display:block}
+.photo.round{width:120px;height:120px;min-height:0;border-radius:50%;margin:0 auto}
+.photo.round img{height:100%;max-height:none}
+.photo.round em{font-size:13px;text-align:center;padding:8px}
+.hint{background:var(--warn);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;margin-bottom:4px}
+.hint:empty{display:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:800;font-size:13px;margin:20px 0 14px}
+.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+
+/* big choices */
+.bigchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.big{border:0;background:var(--soft);border-radius:22px;padding:18px 6px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.big span{font-size:30px}
+.big:active{transform:scale(.95)}
+
+/* feeding */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 6px 6px}
+.side{aspect-ratio:1;border-radius:50%;border:0;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:all .2s;color:var(--ink)}
+.side small{font-weight:800;font-size:16px}
+.side b{font-family:Fredoka,Nunito,sans-serif;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.side.on{background:var(--acc);color:var(--on);box-shadow:0 0 0 8px var(--soft);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 14px var(--soft)}}
+.total{margin-top:14px;font-weight:700;color:var(--muted)}
+.total b{color:var(--ink);font-family:Fredoka,Nunito,sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
+.bigclock{font-family:Fredoka,Nunito,sans-serif;font-size:56px;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0 2px}
+
+/* diary */
+.filters{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .pill{flex:none}
+.day{margin:16px 4px 8px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:15px;color:var(--muted)}
+.item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:11px 12px;margin-bottom:8px;text-align:left;box-shadow:var(--shadow);color:var(--ink)}
+.item .ic{width:42px;height:42px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
+.item .txt{flex:1;min-width:0}
+.item b{display:block;font-size:15px}
+.item small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-weight:700;font-size:13.5px}
+.item time{font-weight:800;font-size:13px;color:var(--muted);flex:none}
+.thumb{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
+.empty{text-align:center;padding:40px 20px;color:var(--muted);font-weight:700}
+.empty div{font-size:46px;margin-bottom:8px}
+
+/* stats */
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart .cv{font:800 11px Nunito,sans-serif;fill:var(--ink)}
+.chart .cl{font:700 11px Nunito,sans-serif;fill:var(--muted)}
+.avg{font-weight:700;color:var(--muted);font-size:14px}
+.avg b{color:var(--ink)}
+.locked{position:relative;text-align:center;padding:22px 10px;background:var(--soft);border-radius:18px;margin-top:10px}
+.locked p{font-size:14px;font-weight:700;margin:4px 0 10px}
+
+/* settings */
+.babyrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:2px solid var(--line)}
+.babyrow:last-of-type{border-bottom:0}
+.babyrow .txt{flex:1;min-width:0}
+.babyrow b{display:block}.babyrow small{color:var(--muted);font-weight:700}
+.tag{background:var(--soft);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;flex:none}
+.row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:12px 0;font-weight:800;text-align:left;color:var(--ink);border-bottom:2px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1}
+.row span.arrow{color:var(--muted);font-size:20px}
+.frow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:9px 10px;margin-bottom:8px}
+.frow .ic{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}
+.frow .txt{flex:1;min-width:0}
+.frow b{display:block;font-size:15px}
+.frow small{display:block;color:var(--muted);font-weight:700;font-size:12.5px;line-height:1.3}
+.mv{border:0;background:var(--bg);width:40px;height:40px;border-radius:10px;font-weight:800;color:var(--muted);flex:none}
+.sw{position:relative;width:50px;height:30px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:.2s}
+.sw input:checked+i{background:var(--acc)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.small-note{font-size:13.5px;color:var(--muted);font-weight:700}
+.about{text-align:center;padding:20px 10px 4px;color:var(--muted);font-weight:700;font-size:13.5px}
+.about img{width:60px;height:60px;border-radius:15px;margin-bottom:6px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.swatch{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:800;font-size:12.5px;color:var(--ink)}
+.swatch i{width:30px;height:30px;border-radius:50%;display:block}
+.swatch.on{border-color:var(--acc);background:var(--soft)}
+.pro-badge{display:inline-block;background:var(--acc);color:var(--on);font-weight:800;font-size:12px;border-radius:99px;padding:3px 9px;vertical-align:middle}
+
+/* premium */
+.pw-hero{text-align:center;background:var(--soft);border-radius:24px;padding:18px 14px 16px;margin-bottom:14px}
+.pw-hero img{width:76px;height:76px;border-radius:20px}
+.pw-hero h2{font-size:24px;margin-top:6px}
+.price{font-family:Fredoka,Nunito,sans-serif;font-size:34px;margin-top:4px}
+.price small{font-family:Nunito,sans-serif;font-size:14px;font-weight:800;color:var(--muted);display:block;margin-top:-2px}
+.plist{list-style:none;padding:0;margin:0}
+.plist li{display:flex;gap:10px;align-items:center;padding:8px 2px;font-weight:700;border-bottom:2px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist li span{font-size:16px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;flex:none;font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps>li>b{display:block;margin-bottom:4px}
+.qr{display:block;width:100%;max-width:240px;margin:8px auto;border-radius:16px}
+.codebox{font:700 13px ui-monospace,Menlo,monospace!important;word-break:break-all}
+
+
+/* monthly album + recap */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcell{position:relative;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:18px;background:var(--card);overflow:hidden;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.mcell.has{border:0;box-shadow:var(--shadow)}
+.mcell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mcell .plus{font-size:28px;color:var(--muted);margin-bottom:22px}
+.mcell .ml{position:absolute;left:0;right:0;bottom:0;padding:6px 4px;background:var(--card);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.mcell.has .ml{background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;padding-top:18px}
+.mcell .ml b{font-size:13px}.mcell .ml small{font-size:11px;font-weight:700;opacity:.9}
+.photo.big{min-height:260px}.photo.big img{max-height:420px;object-fit:contain;background:var(--soft)}
+.mcard{border:2px solid var(--acc);margin:10px 0 0}
+#recap{position:fixed;inset:0;z-index:100;background:#1b1416;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#recap canvas{height:min(calc(100dvh - 190px),calc((100vw - 24px)*16/9));width:auto;max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#FFEADF;cursor:pointer}
+.rc-top{width:100%;max-width:520px;display:flex;align-items:center;gap:10px}
+.rc-bar{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}.rc-bar i{display:block;height:100%;width:0;background:#FFA894}
+.rc-x{border:0;background:rgba(255,255,255,.15);color:#fff;width:42px;height:42px;border-radius:50%;font-size:17px;flex:none}
+.rc-hint{color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin:0;min-height:18px;text-align:center}
+.rc-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.rc-ctl .btn{padding:11px 14px;font-size:14px;border-radius:14px}
+#recap.done .rc-ctl{opacity:1;pointer-events:auto}
+#recap.recording .rc-ctl{opacity:0;pointer-events:none}
+
+/* help */
+details{background:var(--card);border-radius:18px;margin-bottom:8px;box-shadow:var(--shadow)}
+summary{list-style:none;padding:14px 16px;font-weight:800;display:flex;gap:10px;align-items:center;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted)}
+details[open] summary::after{content:"–"}
+.ans{padding:0 16px 14px;font-weight:600;color:var(--ink)}
+.ans p+p,.ans ol,.ans ul{margin-top:8px}
+.ans ol,.ans ul{padding-left:20px;margin-bottom:0}
+.ans li{margin-bottom:4px}
+
+/* teeth */
+.teeth{width:100%;max-width:340px;display:block;margin:0 auto}
+.tooth{cursor:pointer}
+.tooth rect{fill:var(--card);stroke:var(--line);stroke-width:2.5;stroke-dasharray:5 4}
+.tooth.on rect{fill:var(--acc);stroke:var(--acc);stroke-dasharray:none}
+.tooth text{fill:var(--on);font:800 16px Nunito,sans-serif}
+.tcount{font:600 44px Fredoka,Nunito,sans-serif;fill:var(--ink)}
+.tof{font-size:20px;fill:var(--muted)}
+.tlabel,.tjaw{font:800 13px Nunito,sans-serif;fill:var(--muted)}
+.tlist{margin-top:10px}
+
+/* welcome */
+.welcome{text-align:center;padding-top:6px}
+.welcome .logo{width:112px;height:112px;border-radius:28px;box-shadow:0 10px 24px rgba(255,140,130,.3)}
+.welcome h1{font-size:40px;margin-top:12px}
+.welcome .by{color:var(--muted);font-weight:800;font-size:14px;margin-top:-2px}
+.welcome .lead{margin:14px auto 20px;max-width:340px;color:var(--muted);font-weight:700}
+.welcome form{text-align:left}
+.langtop{display:flex;justify-content:flex-end;gap:6px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;font-weight:800;font-size:15px;opacity:0;transition:.25s;z-index:80;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:none;color:var(--acc);font-weight:800;padding:0}
+
+/* printable report */
+#print{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#222!important}
+  #app,#nav,#sheetWrap,#toast{display:none!important}
+  #print{display:block;font:600 11pt/1.45 Nunito,Arial,sans-serif;color:#222}
+}
+#print .rh{display:flex;align-items:center;gap:12px;border-bottom:2px solid #f0d6cc;padding-bottom:10px;margin-bottom:12px}
+#print .rh img{width:52px;height:52px;border-radius:12px}
+#print .rh h1{font:600 20pt Fredoka,Arial,sans-serif;margin:0}
+#print .rh p{margin:0;color:#555}
+#print h2{font:600 13pt Fredoka,Arial,sans-serif;margin:16px 0 6px;color:#7a3e30}
+#print table{width:100%;border-collapse:collapse;font-size:10pt}
+#print th,#print td{border:1px solid #e6d5cf;padding:5px 7px;text-align:left;vertical-align:top}
+#print th{background:#fbeee8}
+#print .meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-size:10.5pt}
+#print .foot{margin-top:18px;font-size:9pt;color:#666;border-top:1px solid #eee;padding-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" hidden></nav>
+<div id="sheetWrap"><div id="backdrop" data-act="closeSheet"></div><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<input type="file" id="restoreFile" accept="application/json,.json" hidden>
+
+<script>
+'use strict';
+/* =========================================================
+   Si Manja by GetKanaya
+   All records stay on the phone (IndexedDB). No server.
+   ========================================================= */
+
+/* >>> TUKAR BARIS INI: letak email anda untuk terima resit Premium <<< */
+const CONTACT_EMAIL='maliffnasir@gmail.com';
+
+const PRICE='RM39';
+const SUPPORT_HOURS=24;
+/* Public key used to check Premium codes. The private key is kept by the owner only. */
+const PRO_PUBLIC_KEY={kty:'EC',crv:'P-256',x:'KiOMzqHLTz_y40THs7UfJtZaP1FjjqjRMYZsEZIqok4',y:'yvR3laKL3oi0aR30UdqD8kYSwcTq1A-HMUfs7bnAt0g'};
+
+/* ---------- language ---------- */
+let LANG='ms';
+const EN={
+'Hari Ini':'Today','Diari':'Diary','Ringkasan':'Summary','Tetapan':'Settings',
+'Tutup':'Close','Simpan':'Save','Batal':'Undo','Ubah':'Edit','Pilih':'Select','Aktif':'Active','Siap':'Done','Nanti':'Later',
+'Selamat pagi':"Good morning",'Selamat tengah hari':"Good afternoon",'Selamat petang':"Good evening",'Selamat malam':"Good night",'Berjaga malam? Ibu kuat, ibu hebat.':"Up at night? You are doing great.",
+'Hari ini':'Today','Semalam':'Yesterday','baru tadi':'just now','{d} lalu':'{d} ago','Belum lahir':"Not born yet",
+'{n} hari':'{n} days','{n} bulan':'{n} months','{n} bulan {d} hari':'{n} months {d} days','{n} tahun':'{n} years','{n} tahun {m} bulan':'{n} years {m} months',
+'Susu Badan':'Breastfeeding','Pemasa kiri & kanan':'Left & right timer',
+'Botol':'Bottle','Susu ibu atau formula':'Breast milk or formula','Jumlah':'Total','Jenis susu':'Milk type','Susu ibu':'Breast milk','Formula':'Formula',
+'Pam Susu':'Pumping','Rekod hasil pam':'Log pumped milk','Kiri':'Left','Kanan':'Right',
+'Lampin':'Diaper','Sekali tekan, siap':'One tap and done','Jenis':'Type','Basah':'Wet','Kotor':'Dirty','Dua-dua':'Both',
+'Tidur':'Sleep','Pemasa tidur':'Sleep timer','Mula tidur':'Start sleep','Dah bangun':"Woke up",
+'Meniarap':'Tummy time','Masa meniarap (tummy time)':'Tummy time timer','Mula meniarap':'Start tummy time','Selesai':'Finish',
+'Mandi':'Bath','Bila kali terakhir mandi':'When was the last bath',
+'Makanan':'Solids','Makanan pejal (MPASI)':'Solid food','Berapa banyak':'How much','Sikit':'A little','Separuh':'Half','Habis':'All of it','Reaksi':'Reaction','Suka 😋':'Liked 😋','Biasa 😐':'Okay 😐','Tak suka 😖':'Disliked 😖','cth: bubur nasi, pisang':'e.g. rice porridge, banana',
+'Suhu':'Temperature','Suhu badan':'Body temperature',
+'Ubat & Vitamin':'Medicine & Vitamins','Nama & dos':'Name & dose','Nama':'Name','Dos':'Dose','cth: Vitamin D':'e.g. Vitamin D','cth: 0.5 ml':'e.g. 0.5 ml','Ubat demam':'Fever medicine','Ubat kolik':'Colic medicine','Zat besi':'Iron',
+'Tumbesaran':'Growth','Berat, panjang, lilitan kepala':'Weight, length, head size','Berat':'Weight','Panjang / Tinggi':'Length / Height','Lilitan kepala':'Head circumference','kepala':'head',
+'Vaksin':'Vaccine','Rekod suntikan':'Log vaccinations','Tempat':'Place','Ikut Buku Rekod Kesihatan':'As in the health record book','cth: Klinik Kesihatan':'e.g. health clinic','Heksavalen':'Hexavalent','Pneumokokal':'Pneumococcal',
+'Klinik':'Clinic','Lawatan doktor / klinik':'Doctor / clinic visits','Klinik / Hospital':'Clinic / Hospital','Sebab':'Reason','cth: pemeriksaan bulanan':'e.g. monthly check-up',
+'Detik Manis':'Sweet Moments','Momen pertama + gambar':'First moments + photos','Apa yang berlaku?':'What happened?','Gambar':'Photo','cth: Senyuman pertama':'e.g. First smile','Senyuman pertama':'First smile','Ketawa pertama':'First laugh','Meniarap sendiri':'Rolled over','Duduk sendiri':'Sat up alone','Merangkak':'Crawling','Langkah pertama':'First steps','Perkataan pertama':'First word',
+'Mood':'Mood','Perasaan si kecil':"Baby's mood",'Mood si kecil':"Baby's mood",'😊 Ceria':'😊 Happy','😌 Tenang':'😌 Calm','😢 Meragam':'😢 Fussy','😴 Mengantuk':'😴 Sleepy','🤒 Tak sihat':'🤒 Unwell',
+'Gigi':'Teeth','Peta 20 gigi susu':'Map of 20 baby teeth',
+'Nota':'Notes','Catatan bebas':'Free notes',
+'Masa':'Time','Nota (pilihan)':'Notes (optional)','Tulis apa sahaja...':'Write anything...','Ubah rekod':'Edit entry','Padam rekod ini':'Delete this entry','Padam rekod ini?':'Delete this entry?','Rekod dipadam':'Entry deleted','Disimpan':'Saved','Dikemas kini':'Updated',
+'Tulis nota dulu ya':'Please write a note first','Isi sekurang-kurangnya satu maklumat':'Please fill in at least one detail','Tambah gambar':"Add photo",'Gambar tak dapat dibaca':'Could not read this photo',
+'Tekan satu, terus disimpan':'Tap one and it is saved','cth: warna, ruam':'e.g. colour, rash','{k} direkod':"{k} logged",
+'Mula':"Start",'Tamat':'End','Masa tamat mesti selepas masa mula':'End time must be after start time','Masa mula':'Start time','minit':'min',
+'{x} sekarang':"{x} now",'atau rekod manual':'or log it manually','Simpan rekod manual':'Save manual entry','Mula {t}':'Started {t}','Batal (tak simpan)':'Cancel (do not save)','Batalkan pemasa tanpa simpan?':'Cancel the timer without saving?','{d} direkod':"{d} logged",'Pemasa bermula':"Timer started",
+'Tekan sebelah lain untuk tukar. Tekan sebelah yang sama untuk rehat sekejap.':'Tap the other side to switch. Tap the same side to pause.',
+'Kali terakhir habis di sebelah <b>{s}</b> · {a}':'Last ended on the <b>{s}</b> side · {a}','kiri':'left','kanan':'right','Tekan sebelah untuk mula':'Tap a side to start',
+'Selesai & simpan':'Finish & save','Batalkan tanpa simpan?':'Cancel without saving?','Penyusuan direkod':"Feeding logged",'Isi minit kiri atau kanan':'Fill in left or right minutes',
+'38°C ke atas dikira demam. Bayi bawah 3 bulan yang demam perlu jumpa doktor segera. Jika risau, hubungi doktor.':'38°C or higher counts as a fever. Babies under 3 months with a fever need a doctor right away. If you are worried, call your doctor.',
+'Simpan ke Gallery':"Save to Gallery",
+'Sedang menyusu':'Feeding now','Sebelah kiri':'Left side','Sebelah kanan':'Right side','Rehat sekejap':'Paused','Sedang tidur':'Sleeping now','Sedang meniarap':'Tummy time now',
+'Susu terakhir':'Last feed','Lampin terakhir':'Last diaper','Tidur hari ini':'Sleep today','Sedang…':'Now…','menyusu':'feeding','Belum ada':'None yet','sedang tidur':"sleeping",'jumlah':'total','Botol {n} ml':'Bottle {n} ml','Habis {s}':'Ended {s}',
+'Hari ini: <b>{f}</b> kali susu · <b>{d}</b> lampin':'Today: <b>{f}</b> feeds · <b>{d}</b> diapers',' · <b>{m}</b> ml botol':' · <b>{m}</b> ml bottle',
+'Rekod sekarang':'Log now','Susun':'Arrange','Pilih feature':'Choose features','+ Anak':'+ Child','Tukar':'Switch',
+'Letak Si Manja di skrin utama':'Add Si Manja to your home screen','Dalam Safari, tekan butang Kongsi ⬆️ kemudian pilih “Add to Home Screen”.':'In Safari, tap the Share button ⬆️ then choose “Add to Home Screen”.','Buka menu ⋮ pelayar, kemudian pilih “Install app” atau “Add to Home screen”.':'Open the browser ⋮ menu, then choose “Install app” or “Add to Home screen”.','Buka terus macam app biasa, boleh guna tanpa internet.':'Opens like a normal app and works without internet.','Pasang':'Install',
+'Dah seminggu tak backup':'No backup for a week','Jom buat backup pertama':"Let's make your first backup",'Data hanya ada dalam telefon ini. Backup supaya kenangan si kecil tak hilang kalau tukar atau rosak telefon.':"Your data is only on this phone. Back up so your little one's memories are safe if you change or break your phone.",'Backup sekarang':'Back up now',
+'{n} gambar baru belum di-backup':'{n} new photos not backed up yet','Gambar hanya ada dalam telefon ini. Buat backup supaya gambar si kecil selamat.':"Photos are only on this phone. Back up to keep your little one's photos safe.",
+'Anggaran tidur seterusnya':'Next sleep estimate','Percuma':'Free','Berjaga {d}':'Awake {d}','Mungkin dah mengantuk':"May be sleepy now",'Rekod tidur dulu untuk dapat anggaran':'Log a sleep to get an estimate','Masukkan tarikh lahir untuk dapat anggaran':'Add a date of birth to get an estimate','Anggaran untuk bayi bawah 12 bulan':'Estimate is for babies under 12 months','Bangun {t}':'Woke {t}',
+'Bagaimana anggaran ini dikira?':'How is this estimate worked out?',
+'Si Manja ambil masa baby bangun dari rekod tidur terakhir, kemudian tambah julat “masa jaga” yang biasa untuk umur baby.':"Si Manja takes the time baby woke from the last sleep entry, then adds the usual “wake window” range for baby's age.",
+'Julat masa jaga ikut umur (sumber: Cleveland Clinic):':'Wake windows by age (source: Cleveland Clinic):',
+'0–1 bulan: 30–60 minit':'0–1 month: 30–60 minutes','1–3 bulan: 1–2 jam':'1–3 months: 1–2 hours','3–5 bulan: 1¼–2½ jam':'3–5 months: 1¼–2½ hours','5–7 bulan: 2–4 jam':'5–7 months: 2–4 hours','7–10 bulan: 2½–4½ jam':'7–10 months: 2½–4½ hours','10–12 bulan: 3–6 jam':'10–12 months: 3–6 hours',
+'Ini anggaran umum sahaja. Setiap bayi berbeza, jadi ikut tanda mengantuk si kecil (menguap, gosok mata, meragam). Bukan nasihat perubatan.':"This is a general estimate only. Every baby is different, so follow your baby's sleepy cues (yawning, rubbing eyes, fussing). Not medical advice.",
+'Diari {n}':"{n}'s diary",'Semua':'All','Belum ada rekod lagi.<br>Tekan feature di “Hari Ini” untuk mula.':'No entries yet.<br>Tap a feature on “Today” to start.','Tunjuk lagi':'Show more',
+'{n} hari terakhir · {b}':'Last {n} days · {b}','Graf akan muncul bila ada rekod.':'Charts appear once you have entries.',
+'Susu (kali)':"Feeds (times)",'Purata <b>{n}</b> kali sehari':'Average <b>{n}</b> times a day','Tidur (jam)':"Sleep (hours)",'Purata <b>{n}</b> jam sehari':'Average <b>{n}</b> hours a day','Lampin (bilangan)':"Diapers (count)",'Purata <b>{n}</b> lampin sehari':'Average <b>{n}</b> diapers a day','Botol (ml sehari)':"Bottle (ml a day)",'Purata <b>{n}</b> ml sehari':'Average <b>{n}</b> ml a day','Hasil pam (ml)':"Pumped (ml)",
+'Graf berat':"Weight chart",'Graf panjang':"Length chart",'Terkini <b>{v}</b>':'Latest <b>{v}</b>',' · {d} sejak {s}':' · {d} since {s}',
+'Graf ini untuk rujukan sendiri, bukan diagnosis. Rujuk doktor jika ada kebimbangan.':'These charts are for your own reference, not a diagnosis. See a doctor if you have concerns.',
+'7 hari':'7 days','30 hari':'30 days','3 bulan':'3 months','Graf tumbesaran ialah feature Premium.':'Growth charts are a Premium feature.','Buka dengan Premium':'Unlock with Premium',
+'Peta Gigi':'Teeth Map','Tekan gigi untuk tanda tarikh ia tumbuh':'Tap a tooth to mark the day it came in','gigi dah tumbuh':'teeth in','Atas':'Upper','Bawah':'Lower','Gigi #{n}':'Tooth #{n}',
+'Belum ada gigi lagi. Biasanya gigi pertama tumbuh sekitar 6–10 bulan.':'No teeth yet. The first tooth usually comes in around 6–10 months.','‹ Peta gigi':'‹ Teeth map',
+'Biasanya tumbuh pada umur <b>{a}</b>. Setiap bayi berbeza, jadi lambat atau awal sikit itu biasa.':'Usually comes in at <b>{a}</b>. Every baby is different, so a little early or late is normal.',
+'Tarikh tumbuh':'Date it came in','Kemas kini':'Update','Tanda dah tumbuh':"Mark as in",'Buang tanda':'Remove mark','Pilih tarikh':'Choose a date','Gigi ke-{n}! Tahniah':"Tooth number {n}! Congrats",
+'Gigi kacip tengah':'Central incisor','Gigi kacip sisi':'Lateral incisor','Gigi taring':'Canine','Geraham pertama':'First molar','Geraham kedua':'Second molar','atas':'upper','bawah':'lower','{m} bulan':'{m} months',
+'Tambah si kecil':'Add a little one','Ubah profil':'Edit profile','Nama si kecil':"Baby's name",'cth: Khayla':'e.g. Khayla','Tarikh lahir':'Date of birth','Jantina':'Sex','Lelaki':'Boy','Perempuan':'Girl','Gambar si kecil':"Baby's photo",'Atau pilih avatar':'Or choose an avatar','Buang gambar':'Remove photo',
+'Masukkan nama dulu':'Please enter a name first','Profil ditambah':"Profile added",'Padam profil ini':'Delete this profile','Profil dipadam':'Profile deleted','Tukar si kecil':'Switch child','+ Tambah anak':'+ Add child','Kini: {n}':'Now: {n}',
+'Ini akan padam profil {n} DAN semua rekodnya. Taip PADAM untuk teruskan.':"This will delete {n}'s profile AND all entries. Type PADAM to continue.",
+'Hidupkan yang anda guna sahaja. Susun ikut suka dengan ↑ ↓.':'Turn on only what you use. Reorder with ↑ ↓.','Naik':'Up','Turun':'Down',
+'Si kecil':'Little ones','Pilih & susun feature':'Choose & arrange features','Bahasa':'Language','Tema':'Theme','Gaya warna':'Colour style','Mod':'Mode','Ikut telefon':'Match phone','Cerah':'Light','Gelap':'Dark','Peach':'Peach','Langit':'Sky','Pudina':'Mint','Lavender':'Lavender',
+'Mod gelap lebih selesa masa menyusu tengah malam.':'Dark mode is easier on the eyes for night feeds.',
+'Data & backup':'Data & backup','Semua data disimpan <b>dalam telefon ini sahaja</b>. Tiada akaun, tiada server. Kalau padam app atau tukar telefon, data hilang, jadi buat backup selalu.':'All data is stored <b>on this phone only</b>. No account, no server. If you delete the app or change phones, the data is gone, so back up often.',
+'Backup terakhir: <b>{d}</b> · {n} rekod':'Last backup: <b>{d}</b> · {n} entries','belum pernah':'never','{n} hari lalu':'{n} days ago',' · storan dilindungi ✓':' · storage protected ✓',
+'Simpan backup':'Save backup','Pulihkan dari backup':'Restore from backup','Export CSV (Excel)':'Export CSV (Excel)','Laporan PDF untuk doktor':'PDF report for the doctor','Padam semua data':'Delete all data',
+'Bantuan & Soalan Lazim':'Help & FAQ','Premium aktif':"Premium active",'Dapatkan Premium':'Get Premium','Terima kasih kerana menyokong Si Manja!':'Thank you for supporting Si Manja!',
+'Si Manja ialah alat catatan peribadi, bukan alat perubatan dan bukan pengganti nasihat doktor.':'Si Manja is a personal log, not a medical device and not a replacement for advice from a doctor.',
+'Backup siap. Simpan fail ni di tempat selamat (Google Drive / iCloud)':"Backup done. Keep this file somewhere safe (Google Drive / iCloud)",
+'Pulihkan backup ini? ({b} anak, {e} rekod)\nData sedia ada dalam telefon ini akan diganti.':'Restore this backup? ({b} children, {e} entries)\nThe data on this phone will be replaced.',
+'Backup dipulihkan':"Backup restored",'Fail ini bukan backup Si Manja yang sah':'This file is not a valid Si Manja backup','Tak dapat simpan. Storan telefon penuh?':'Could not save. Is the phone storage full?',
+'Ini akan padam SEMUA anak dan rekod dalam telefon ini. Taip PADAM untuk teruskan.':'This deletes ALL children and entries on this phone. Type PADAM to continue.','Semua data dipadam':'All data deleted',
+'Anak':'Child','Jenis rekod':'Entry type','Butiran':'Details',
+'Teman kecil untuk rekod susu, lampin, tidur dan detik manis si kecil. Semua data kekal dalam telefon anda.':"A little companion for logging feeds, diapers, sleep and sweet moments. All data stays on your phone.",
+'Mula':'Start 💛','Ada backup? Pulihkan di sini':'Have a backup? Restore it here','Masukkan nama si kecil dulu':"Please enter your baby's name first",
+'Si Manja Premium':'Si Manja Premium','sekali bayar, untuk seumur hidup':'one payment, for life',
+'Laporan PDF untuk dibawa ke klinik':'PDF report to bring to the clinic','Lebih dari seorang anak (kembar / adik-beradik)':'More than one child (twins / siblings)','Graf 30 hari & 3 bulan':'30-day & 3-month charts','Graf tumbesaran berat & panjang':'Weight & length growth charts','Detik Manis dengan gambar':'Sweet Moments with photos','Pam susu & makanan pejal (MPASI)':'Pumping & solid food','Export CSV / Excel':'Export CSV / Excel',
+'Semua feature percuma kekal percuma selamanya. Premium membantu kami terus menambah baik Si Manja.':"All free features stay free forever. Premium helps us keep improving Si Manja.",
+'Beli Premium':'Buy Premium','Saya dah ada kod':'I already have a code','Feature ini sebahagian dari Premium.':'This feature is part of Premium.',
+'Cara beli Premium':'How to buy Premium','Imbas QR DuitNow':'Scan the DuitNow QR','Bayar <b>{p}</b> guna app bank atau e-wallet anda.':'Pay <b>{p}</b> with your banking or e-wallet app.','Simpan gambar QR':'Save QR image',
+'Tip: simpan gambar QR, kemudian buka app bank dan pilih “Scan from gallery”.':'Tip: save the QR image, then open your bank app and choose “Scan from gallery”.',
+'Hantar resit melalui email':'Send the receipt by email','Masukkan email anda. Kod Premium akan dihantar ke email ini.':'Enter your email. Your Premium code will be sent to this email.','Email anda':'Your email','Buka email & lampirkan resit':'Open email & attach receipt',
+'Masukkan kod':'Enter the code','Kami akan balas dengan kod dalam masa {h} jam. Masukkan kod di “Saya dah ada kod”.':'We will reply with your code within {h} hours. Enter it under “I already have a code”.',
+'Masukkan email yang betul':'Please enter a valid email',
+'Masukkan email dan kod yang anda terima. Kalau tukar telefon, guna email dan kod yang sama.':'Enter the email and code you received. If you change phones, use the same email and code.','Kod Premium':'Premium code','Aktifkan Premium':'Activate Premium',
+'Premium aktif! Terima kasih':"Premium active! Thank you",'Kod tak sepadan dengan email ini. Semak semula atau email kami.':'The code does not match this email. Please check again or email us.','Pelayar ini tak dapat semak kod. Cuba buka Si Manja dalam Safari atau Chrome terkini.':'This browser cannot check the code. Try opening Si Manja in the latest Safari or Chrome.',
+'Premium dibeli dengan {e}':'Premium bought with {e}','Email penjual belum ditetapkan.':'The seller email has not been set up yet.',
+'Saya nak beli Si Manja Premium':'I want to buy Si Manja Premium','Saya dah bayar {p} untuk Si Manja Premium.':'I have paid {p} for Si Manja Premium.','Email untuk kod Premium: {e}':'Email for Premium code: {e}','(Sila lampirkan screenshot resit bayaran)':'(Please attach a screenshot of the payment receipt)',
+'Laporan PDF':'PDF report','Pilih tempoh laporan. Selepas itu, pilih “Save as PDF” atau “Simpan sebagai PDF” pada skrin cetak.':'Choose the report period. Then choose “Save as PDF” on the print screen.','Dari':'From','Hingga':'To','Buat laporan':'Make report',
+'Laporan untuk doktor':'Report for the doctor','Tempoh':'Period','Umur':'Age','Ringkasan harian':'Daily summary','Tarikh':'Date','Susu badan (kali)':'Breastfeeds','Botol (ml)':'Bottle (ml)','Lampin (basah/kotor)':'Diapers (wet/dirty)','Tidur (jam)':'Sleep (hours)',
+'Kesihatan':'Health','Tiada rekod dalam tempoh ini.':'No entries in this period.','Dijana oleh Si Manja by GetKanaya pada {d}. Catatan ibu bapa, bukan dokumen perubatan.':'Made with Si Manja by GetKanaya on {d}. Parent notes, not a medical document.',
+'Cetak tak disokong di sini. Buka Si Manja dalam Safari atau Chrome.':'Printing is not supported here. Open Si Manja in Safari or Chrome.',
+'Cara pasang di iPhone':'How to install on iPhone','Cara pasang di Android':'How to install on Android',
+'Buka Si Manja dalam <b>Safari</b>.':'Open Si Manja in <b>Safari</b>.','Tekan butang <b>Kongsi</b> ⬆️ di bawah.':'Tap the <b>Share</b> button ⬆️ at the bottom.','Pilih <b>Add to Home Screen</b>, kemudian tekan <b>Add</b>.':'Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.','Buka Si Manja dari ikon di skrin utama mulai sekarang.':'From now on, open Si Manja from the home screen icon.',
+'Buka Si Manja dalam <b>Chrome</b>.':'Open Si Manja in <b>Chrome</b>.','Tekan menu <b>⋮</b> di atas kanan.':'Tap the <b>⋮</b> menu at the top right.','Pilih <b>Install app</b> atau <b>Add to Home screen</b>.':'Choose <b>Install app</b> or <b>Add to Home screen</b>.',
+'Di mana data anak saya disimpan?':"Where is my child's data stored?",
+'Semua rekod dan gambar disimpan <b>dalam telefon anda sahaja</b>. Si Manja tiada akaun, tiada server dan tiada pangkalan data. Kami di GetKanaya tidak boleh lihat, simpan atau jual data anak anda.':"All entries and photos are stored <b>on your phone only</b>. Si Manja has no accounts, no server and no database. We at GetKanaya cannot see, keep or sell your child's data.",
+'Kalau anda beli Premium, kami cuma terima email anda untuk hantar kod Premium.':'If you buy Premium, we only receive your email to send the Premium code.',
+'Kenapa perlu backup? Bagaimana caranya?':'Why back up? How?',
+'Data boleh hilang kalau anda padam app, kosongkan data pelayar (“Clear history”), atau tukar/rosak telefon. Di iPhone, kalau Si Manja tidak dipasang di skrin utama dan tidak dibuka lebih kurang 7 hari, Safari mungkin padam datanya.':'Data can be lost if you delete the app, clear browser data (“Clear history”), or change or break your phone. On iPhone, if Si Manja is not on the home screen and not opened for about 7 days, Safari may delete its data.',
+'Pergi ke <b>Tetapan → Simpan backup</b>.':'Go to <b>Settings → Save backup</b>.','Simpan fail backup di Google Drive, iCloud, atau hantar ke WhatsApp diri sendiri.':'Keep the backup file in Google Drive, iCloud, or send it to your own WhatsApp.','Untuk pulih: <b>Tetapan → Pulihkan dari backup</b>, kemudian pilih fail itu.':'To restore: <b>Settings → Restore from backup</b>, then choose that file.',
+'Boleh suami / penjaga guna di telefon lain?':'Can my partner / carer use it on another phone?',
+'Data tidak disegerakkan antara telefon kerana tiada server. Anda boleh pulihkan backup ke telefon lain, tetapi rekod selepas itu tidak akan bergabung secara automatik.':'Data does not sync between phones because there is no server. You can restore a backup to another phone, but entries after that will not merge automatically.',
+'Di mana gambar disimpan?':'Where are photos stored?',
+'Gambar disimpan dalam Si Manja (dalam telefon), sebagai salinan yang dikecilkan. Gambar asal dalam Gallery anda tidak diubah. Tekan “Simpan ke Gallery” untuk simpan salinan dari Si Manja.':'Photos are stored inside Si Manja (on your phone) as resized copies. The originals in your Gallery are not changed. Tap “Save to Gallery” to save a copy from Si Manja.',
+'Bagaimana buat laporan PDF?':'How do I make a PDF report?','Pergi ke <b>Tetapan → Laporan PDF untuk doktor</b> (Premium), pilih tarikh, kemudian pilih “Save as PDF” atau kongsi ke printer.':'Go to <b>Settings → PDF report for the doctor</b> (Premium), choose the dates, then choose “Save as PDF” or share to a printer.',
+'Apa ada dalam Premium? Bagaimana beli?':"What's in Premium? How do I buy it?",
+'Premium {p}, sekali bayar untuk seumur hidup. Bayar melalui DuitNow QR, kemudian email resit kepada kami. Kami balas dengan kod dalam masa {h} jam.':'Premium is {p}, one payment for life. Pay with DuitNow QR, then email us the receipt. We reply with a code within {h} hours.',
+'Tukar telefon: masukkan email dan kod yang sama, atau pulihkan backup (Premium ikut sekali).':'New phone: enter the same email and code, or restore your backup (Premium comes along).',
+'Adakah Si Manja nasihat perubatan?':'Is Si Manja medical advice?','Tidak. Si Manja ialah catatan peribadi ibu bapa. Anggaran dan graf hanya untuk rujukan. Jika risau tentang kesihatan si kecil, hubungi doktor.':"No. Si Manja is a personal parent log. Estimates and charts are for reference only. If you are worried about your baby's health, contact a doctor.",
+'Hubungi kami':'Contact us','Ada soalan atau cadangan? Email kami di':'Questions or ideas? Email us at',
+'Gambar Bulanan':'Monthly Photos','Album 12 bulan + recap':'12-month album + recap','Satu gambar setiap bulan. Tengok si kecil membesar dari bulan ke bulan.':'One photo each month. Watch your little one grow month by month.','Bulan {m}':'Month {m}','Tonton recap':'Watch recap','Tambah sekurang-kurangnya 2 gambar untuk recap.':'Add at least 2 photos to make a recap.','{n} · Bulan {m}':'{n} · Month {m}','Tekan untuk ambil atau pilih gambar':'Tap to take or choose a photo','Tarikh gambar':'Photo date','Pilih gambar dulu':'Please choose a photo first','Gambar bulan {m} disimpan':'Month {m} photo saved','Buang gambar bulan {m}?':'Remove the month {m} photo?',
+'Selamat hari jadi pertama, {n}!':'Happy first birthday, {n}!','Recap setahun {n} dah sedia. Tonton gambar dari bulan 1 hingga 12.':"{n}'s one-year recap is ready. Watch the photos from month 1 to 12.",'{n} cukup {m} bulan hari ni!':'{n} turns {m} months today!','{n} dah cukup {m} bulan!':'{n} is now {m} months old!','Ambil gambar bulanan untuk album si kecil.':"Take this month's photo for the album.",'Ambil gambar':'Take photo',
+'Main semula':'Play again','Jeda':'Paused','Bunyi: Hidup':'Sound: On','Bunyi: Tutup':'Sound: Off','Simpan video':'Save video','Sedang buat video… {s} saat lagi. Jangan tutup app.':'Making the video… {s} seconds left. Do not close the app.','Video siap!':'Video ready!','Telefon ini tak dapat simpan video. Recap masih boleh ditonton dalam app.':'This phone cannot save the video. You can still watch the recap in the app.',
+'Setahun {n}':"{n}'s first year",'{m} bulan bersama {n}':'{m} months with {n}','Selamat hari jadi pertama,':'Happy first birthday,','Terus membesar dengan sihat,':'Keep growing healthy,','Tekan skrin untuk jeda':'Tap the screen to pause','Recap video setahun dengan muzik':'One-year video recap with music',
+'Tekan gambar untuk tukar':'Tap the photo to change it','Tekan untuk letak gambar si kecil':"Tap to add your baby's photo",'Tarikh lahir tak boleh selepas hari ini':'Date of birth cannot be after today',
+'Padam profil {n} dan semua rekodnya?\nGambar, diari dan gigi {n} akan dipadam dari telefon ini.':"Delete {n}'s profile and all entries?\n{n}'s photos, diary and teeth will be deleted from this phone.",
+'{f} {v} {u} nampak luar biasa. Sila semak semula.':'{f} {v} {u} looks unusual. Please check again.','Minit nampak luar biasa. Sila semak semula.':'The minutes look unusual. Please check again.','Tempoh lebih 24 jam. Sila semak semula.':'Longer than 24 hours. Please check again.','Masa tamat belum berlaku lagi.':'The end time has not happened yet.',
+'Bagaimana Gambar Bulanan dan Recap berfungsi?':'How do Monthly Photos and the Recap work?','Setiap kali si kecil cukup bulan, Si Manja akan ingatkan anda untuk ambil satu gambar. Gambar disimpan dalam album 12 bulan. Recap (Premium) memainkan semua gambar dengan muzik lullaby original, dan boleh disimpan sebagai video.':'Each time your baby turns another month older, Si Manja reminds you to take one photo. Photos are kept in a 12-month album. The recap (Premium) plays all the photos with an original lullaby, and can be saved as a video.',
+};
+function t(s,v){let o=(LANG==='en'&&EN[s]!=null)?EN[s]:s;if(v)o=o.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);return o}
+const DAYS={ms:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const MONTHS={ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const MIN=6e4,HOUR=36e5,DAY=864e5;
+const pad2=n=>String(n).padStart(2,'0');
+const startOfDay=ms=>{const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()};
+function fmtTime(ms){const d=new Date(ms);const h=d.getHours(),m=pad2(d.getMinutes());if(LANG==='en')return `${h%12||12}:${m} ${h<12?'am':'pm'}`;return `${h%12||12}:${m} ${h<12?'pg':(h<19?'ptg':'mlm')}`}
+function fmtDur(ms){ms=Math.max(0,ms);const tm=Math.round(ms/MIN),h=Math.floor(tm/60),m=tm%60,H=LANG==='en'?'h':'j';if(!tm)return '<1m';return h?`${h}${H} ${m}m`:`${m}m`}
+function fmtClock(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad2(m)}:${pad2(x)}`:`${pad2(m)}:${pad2(x)}`}
+function ago(ms){const d=Date.now()-ms;return d<MIN?t('baru tadi'):t('{d} lalu',{d:fmtDur(d)})}
+function shortDate(ms){const d=new Date(ms);return `${d.getDate()} ${MONTHS[LANG][d.getMonth()]}`}
+function longDate(ms){const d=new Date(ms);return `${d.getDate()} ${MONTHS[LANG][d.getMonth()]} ${d.getFullYear()}`}
+function dayLabel(ms){const tt=startOfDay(Date.now()),a=startOfDay(ms);if(a===tt)return t('Hari ini');if(a===tt-DAY)return t('Semalam');const d=new Date(ms);return `${DAYS[LANG][d.getDay()]}, ${d.getDate()} ${MONTHS[LANG][d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`}
+function toLocalInput(ms){const d=new Date(ms);return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`}
+function fromLocalInput(v){const x=new Date(v).getTime();return isNaN(x)?null:x}
+function isoDate(ms){const d=new Date(ms);return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`}
+const todayISO=()=>isoDate(Date.now());
+function ageMonths(dob){if(!dob)return null;const b=new Date(dob+'T00:00'),n=new Date();if(isNaN(b)||n<b)return null;let mo=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())mo--;const an=new Date(b);an.setMonth(b.getMonth()+mo);return {mo,d:Math.max(0,Math.floor((n-an)/DAY))}}
+function ageText(dob){
+  if(!dob)return '';const b=new Date(dob+'T00:00');if(isNaN(b))return '';if(new Date()<b)return t('Belum lahir');
+  const a=ageMonths(dob);if(a.mo<1)return t('{n} hari',{n:a.d});if(a.mo<24)return a.d?t('{n} bulan {d} hari',{n:a.mo,d:a.d}):t('{n} bulan',{n:a.mo});
+  const y=Math.floor(a.mo/12),m=a.mo%12;return m?t('{n} tahun {m} bulan',{n:y,m}):t('{n} tahun',{n:y});
+}
+
+/* ---------- features ---------- */
+const FEATURES=[
+ {k:'feed',label:'Susu Badan',emoji:'🤱',kind:'feed',desc:'Pemasa kiri & kanan'},
+ {k:'bottle',label:'Botol',emoji:'🍼',desc:'Susu ibu atau formula',fields:[{k:'ml',label:'Jumlah',type:'number',unit:'ml',step:5,lo:1,hi:500,quick:[30,60,90,120,150,180]},{k:'kind',label:'Jenis susu',type:'choice',options:['Susu ibu','Formula'],def:'Susu ibu'}]},
+ {k:'pump',label:'Pam Susu',emoji:'🥛',pro:true,desc:'Rekod hasil pam',fields:[{k:'L',label:'Kiri',type:'number',unit:'ml',step:5,lo:0,hi:500},{k:'R',label:'Kanan',type:'number',unit:'ml',step:5,lo:0,hi:500}]},
+ {k:'diaper',label:'Lampin',emoji:'🧷',kind:'quick',desc:'Sekali tekan, siap',emojis:{'Basah':'💧','Kotor':'💩','Dua-dua':'💧💩'},fields:[{k:'kind',label:'Jenis',type:'choice',options:['Basah','Kotor','Dua-dua'],def:'Basah'}]},
+ {k:'sleep',label:'Tidur',emoji:'😴',kind:'timer',desc:'Pemasa tidur',startLabel:'Mula tidur',stopLabel:'Dah bangun'},
+ {k:'monthly',label:'Gambar Bulanan',emoji:'📸',kind:'monthly',desc:'Album 12 bulan + recap'},
+ {k:'tummy',label:'Meniarap',emoji:'🐢',kind:'timer',desc:'Masa meniarap (tummy time)',startLabel:'Mula meniarap',stopLabel:'Selesai'},
+ {k:'bath',label:'Mandi',emoji:'🛁',desc:'Bila kali terakhir mandi',fields:[]},
+ {k:'solid',label:'Makanan',emoji:'🥣',pro:true,desc:'Makanan pejal (MPASI)',fields:[{k:'food',label:'Makanan',type:'text',ph:'cth: bubur nasi, pisang'},{k:'qty',label:'Berapa banyak',type:'choice',options:['Sikit','Separuh','Habis']},{k:'react',label:'Reaksi',type:'choice',options:['Suka 😋','Biasa 😐','Tak suka 😖']}]},
+ {k:'temp',label:'Suhu',emoji:'🌡️',desc:'Suhu badan',fields:[{k:'c',label:'Suhu',type:'number',unit:'°C',step:0.1,ph:'36.8',lo:34,hi:43}]},
+ {k:'med',label:'Ubat & Vitamin',emoji:'💊',desc:'Nama & dos',fields:[{k:'name',label:'Nama',type:'text',list:['Vitamin D','Ubat demam','Ubat kolik','Zat besi'],ph:'cth: Vitamin D'},{k:'dose',label:'Dos',type:'text',ph:'cth: 0.5 ml'}]},
+ {k:'growth',label:'Tumbesaran',emoji:'📏',desc:'Berat, panjang, lilitan kepala',fields:[{k:'kg',label:'Berat',type:'number',unit:'kg',step:0.01,lo:0.5,hi:40},{k:'cm',label:'Panjang / Tinggi',type:'number',unit:'cm',step:0.1,lo:30,hi:150},{k:'head',label:'Lilitan kepala',type:'number',unit:'cm',step:0.1,lo:25,hi:60}]},
+ {k:'vaccine',label:'Vaksin',emoji:'💉',desc:'Rekod suntikan',fields:[{k:'name',label:'Vaksin',type:'text',list:['BCG','Hepatitis B','Heksavalen','Pneumokokal','MMR','MR','JE'],ph:'Ikut Buku Rekod Kesihatan'},{k:'place',label:'Tempat',type:'text',ph:'cth: Klinik Kesihatan'}]},
+ {k:'doctor',label:'Klinik',emoji:'🩺',desc:'Lawatan doktor / klinik',fields:[{k:'place',label:'Klinik / Hospital',type:'text'},{k:'reason',label:'Sebab',type:'text',ph:'cth: pemeriksaan bulanan'}]},
+ {k:'milestone',label:'Detik Manis',emoji:'⭐',pro:true,desc:'Momen pertama + gambar',fields:[{k:'title',label:'Apa yang berlaku?',type:'text',list:['Senyuman pertama','Ketawa pertama','Meniarap sendiri','Duduk sendiri','Merangkak','Langkah pertama','Perkataan pertama'],ph:'cth: Senyuman pertama'},{k:'photo',label:'Gambar',type:'photo'}]},
+ {k:'mood',label:'Mood',emoji:'😊',desc:'Perasaan si kecil',fields:[{k:'mood',label:'Mood si kecil',type:'choice',options:['😊 Ceria','😌 Tenang','😢 Meragam','😴 Mengantuk','🤒 Tak sihat']}]},
+ {k:'teeth',label:'Gigi',emoji:'🦷',pro:true,kind:'teeth',desc:'Peta 20 gigi susu'},
+ {k:'note',label:'Nota',emoji:'📝',desc:'Catatan bebas',fields:[]},
+];
+const FMAP=Object.fromEntries(FEATURES.map(f=>[f.k,f]));
+const DEFAULT_ON=['feed','bottle','diaper','sleep','monthly','bath','temp','med','growth','vaccine','milestone','teeth','note'];
+const STYLES=[['peach','Peach','#FFA894'],['sky','Langit','#93C8F2'],['mint','Pudina','#86D9BF'],['lav','Lavender','#C6B4F8']];
+const PRO_LIST=['Recap video setahun dengan muzik','Laporan PDF untuk dibawa ke klinik','Lebih dari seorang anak (kembar / adik-beradik)','Graf 30 hari & 3 bulan','Graf tumbesaran berat & panjang','Peta 20 gigi susu','Detik Manis dengan gambar','Pam susu & makanan pejal (MPASI)','Export CSV / Excel'];
+const TT=['m2','m1','c','li','ci','ci','li','c','m1','m2'];
+const TNAME={ci:'Gigi kacip tengah',li:'Gigi kacip sisi',c:'Gigi taring',m1:'Geraham pertama',m2:'Geraham kedua'};
+const TAGE={u:{ci:'8–12',li:'9–13',c:'16–22',m1:'13–19',m2:'25–33'},l:{ci:'6–10',li:'10–16',c:'17–23',m1:'14–18',m2:'23–31'}};
+/* Wake windows by age: [age under N months, min minutes, max minutes]. Source: Cleveland Clinic, "Wake windows by age". */
+const WAKE=[[1,30,60],[3,60,120],[5,75,150],[7,120,240],[10,150,270],[12,180,360]];
+
+/* ---------- storage (on this device only) ---------- */
+const store={mode:'idb',db:null,
+  async init(){try{if(!('indexedDB' in window))throw 0;this.db=await new Promise((res,rej)=>{const r=indexedDB.open('simanja',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){this.mode='ls'}},
+  get(k){if(this.mode==='ls'){try{return Promise.resolve(JSON.parse(localStorage.getItem('simanja-'+k)))}catch(e){return Promise.resolve(null)}}
+    return new Promise((res,rej)=>{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  set(k,v){if(this.mode==='ls'){try{localStorage.setItem('simanja-'+k,JSON.stringify(v));return Promise.resolve()}catch(e){return Promise.reject(e)}}
+    return new Promise((res,rej)=>{const tx=this.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+};
+function guessLang(){try{const l=(navigator.language||'ms').toLowerCase();return l.startsWith('en')?'en':'ms'}catch(e){return 'ms'}}
+function defaultState(){return {v:1,babies:[],active:null,entries:[],teeth:{},timers:{},features:FEATURES.map(f=>({k:f.k,on:DEFAULT_ON.includes(f.k)})),style:'peach',mode:'light',lang:guessLang(),lastBackup:0,photosSinceBackup:0,hideInstall:false,pro:null,monthly:{},dismiss:{},created:Date.now()}}
+function migrate(s){
+  const d=defaultState();s=Object.assign(d,s||{});
+  if(!Array.isArray(s.features))s.features=d.features;
+  const have=new Set(s.features.map(f=>f.k));FEATURES.forEach((f,i)=>{if(!have.has(f.k))s.features.splice(Math.min(i,s.features.length),0,{k:f.k,on:DEFAULT_ON.includes(f.k)})});
+  s.features=s.features.filter(f=>FMAP[f.k]);s.timers=s.timers||{};s.teeth=s.teeth||{};s.entries=s.entries||[];s.babies=s.babies||[];s.monthly=s.monthly||{};s.dismiss=s.dismiss||{};
+  if(!STYLES.some(x=>x[0]===s.style))s.style='peach';if(!['auto','light','dark'].includes(s.mode))s.mode='light';if(!['ms','en'].includes(s.lang))s.lang='ms';
+  if(s.babies.length&&!s.babies.find(b=>b.id===s.active))s.active=s.babies[0].id;
+  return s;
+}
+let S,tab='home',diaryFilter='all',diaryLimit=120,statsRange=7,deferredPrompt=null,persisted=null,saveQ=Promise.resolve(),PRO=false;
+function save(){saveQ=saveQ.then(()=>store.set('state',S)).catch(err=>{console.error(err);toast(t('Tak dapat simpan. Storan telefon penuh?'))})}
+function askPersist(){try{navigator.storage?.persist?.().then(r=>{persisted=r})}catch(e){}}
+const baby=()=>S.babies.find(b=>b.id===S.active)||S.babies[0];
+const myEntries=k=>S.entries.filter(e=>e.b===baby().id&&(!k||(Array.isArray(k)?k.includes(e.k):e.k===k))).sort((a,b)=>b.t-a.t);
+const timers=()=>(S.timers[baby().id]=S.timers[baby().id]||{});
+const sideMs=(f,s)=>(f[s]||0)+(f.side===s?Date.now()-f.segStart:0);
+const feedTotal=f=>sideMs(f,'L')+sideMs(f,'R');
+function sleepInRange(bid,a,z){let x=0;S.entries.forEach(e=>{if(e.b!==bid||e.k!=='sleep')return;x+=Math.max(0,Math.min(e.end||e.t,z)-Math.max(e.t,a))});const r=S.timers[bid]?.sleep;if(r)x+=Math.max(0,Math.min(Date.now(),z)-Math.max(r.start,a));return x}
+const avatarHTML=(b,cls='',act='')=>`<span class="avatar ${cls}" ${act}><img src="${b.photo||'icon.svg'}" alt=""></span>`;
+
+function describe(e){const d=e.d||{};switch(e.k){
+  case 'feed':{const p=[];if(d.L)p.push(t('Kiri')+' '+fmtDur(d.L*1000));if(d.R)p.push(t('Kanan')+' '+fmtDur(d.R*1000));return p.join(' · ')||t('Susu Badan')}
+  case 'bottle':return [d.ml?d.ml+' ml':'',d.kind?t(d.kind):''].filter(Boolean).join(' · ');
+  case 'pump':{const L=+d.L||0,R=+d.R||0;return `${t('Kiri')} ${L} ml · ${t('Kanan')} ${R} ml · ${t('Jumlah')} ${L+R} ml`}
+  case 'diaper':return d.kind?t(d.kind):'';
+  case 'sleep':case 'tummy':return e.end?`${fmtDur(e.end-e.t)} (${fmtTime(e.t)} – ${fmtTime(e.end)})`:'';
+  case 'temp':return d.c?`${d.c}°C`:'';
+  case 'solid':return [d.food,d.qty&&t(d.qty),d.react&&t(d.react)].filter(Boolean).join(' · ');
+  case 'med':return [d.name&&t(d.name),d.dose].filter(Boolean).join(' · ');
+  case 'growth':return [d.kg?d.kg+' kg':'',d.cm?d.cm+' cm':'',d.head?`${t('kepala')} ${d.head} cm`:''].filter(Boolean).join(' · ');
+  case 'vaccine':return [d.name&&t(d.name),d.place].filter(Boolean).join(' · ');
+  case 'doctor':return [d.place,d.reason].filter(Boolean).join(' · ');
+  case 'milestone':return d.title?t(d.title):'';
+  case 'mood':return d.mood?t(d.mood):'';
+  default:return '';
+}}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg,act,fn){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;el.classList.add('show');if(act)el.querySelector('button').onclick=()=>{fn();el.classList.remove('show')};clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),act?5000:2400)}
+
+/* ---------- sheet ---------- */
+function openSheet(html,mount){const sh=$('#sheet');sh.innerHTML='<div class="grab"></div>'+html;$('#sheetWrap').classList.add('open');sh.scrollTop=0;if(mount)mount(sh)}
+function closeSheet(){$('#sheetWrap').classList.remove('open')}
+const head=(emoji,title)=>`<div class="sh-head"><span class="ic">${emoji}</span><h2>${title}</h2><button class="x" data-act="closeSheet" aria-label="${t('Tutup')}">✕</button></div>`;
+const headPlain=title=>`<div class="sh-head"><h2>${title}</h2><button class="x" data-act="closeSheet" aria-label="${t('Tutup')}">✕</button></div>`;
+
+/* ---------- form builder ---------- */
+function fieldHTML(f,val){
+  const id='f_'+f.k,L=t(f.label);
+  if(f.type==='number')return `<label class="field"><span>${L}</span><div class="unit"><input id="${id}" type="number" inputmode="decimal" step="${f.step||1}" min="0" placeholder="${f.ph||''}" value="${val??''}"><em>${f.unit||''}</em></div>${f.quick?`<div class="pills sm">${f.quick.map(q=>`<button type="button" class="pill" data-fill="${id}" data-v="${q}">${q}</button>`).join('')}</div>`:''}</label>`;
+  if(f.type==='text')return `<label class="field"><span>${L}</span><input id="${id}" type="text" autocomplete="off" ${f.maxlen?`maxlength="${f.maxlen}"`:''} placeholder="${esc(f.ph?t(f.ph):'')}" value="${esc(val??'')}" ${f.list?`list="${id}_l"`:''}>${f.list?`<datalist id="${id}_l">${f.list.map(o=>`<option value="${esc(t(o))}">`).join('')}</datalist>`:''}</label>`;
+  if(f.type==='date')return `<label class="field"><span>${L}</span><input id="${id}" type="date" value="${esc(val??'')}"></label>`;
+  if(f.type==='choice'){const v=val??f.def??'';return `<div class="field"><span>${L}</span><div class="pills" data-choice="${id}">${f.options.map(o=>`<button type="button" class="pill ${o===v?'on':''}" data-v="${esc(o)}">${esc(t(o))}</button>`).join('')}</div><input type="hidden" id="${id}" value="${esc(v)}"></div>`}
+  if(f.type==='photo')return `<div class="field"><span>${L}</span><div class="photo ${f.round?'round':''}" id="${id}_box">${val?`<img src="${val}" alt="">`:`<em>${t('Tambah gambar')}</em>`}</div><input type="file" accept="image/*" id="${id}_file" hidden><input type="hidden" id="${id}" value=""></div>`;
+  return '';
+}
+function wireForm(root){
+  $$('[data-choice]',root).forEach(g=>g.addEventListener('click',ev=>{const p=ev.target.closest('.pill');if(!p)return;const wasOn=p.classList.contains('on');$$('.pill',g).forEach(x=>x.classList.remove('on'));const inp=$('#'+g.dataset.choice);if(wasOn){inp.value=''}else{p.classList.add('on');inp.value=p.dataset.v}}));
+  $$('[data-fill]',root).forEach(p=>p.addEventListener('click',()=>{$('#'+p.dataset.fill).value=p.dataset.v}));
+  $$('.photo',root).forEach(box=>{const id=box.id.replace('_box','');const file=$('#'+id+'_file');box.onclick=()=>file.click();file.onchange=async()=>{const f=file.files[0];if(!f)return;try{const url=await shrink(f,box.classList.contains('round')?600:1280);$('#'+id).value=url;box.innerHTML=`<img src="${url}" alt="">`}catch(e){toast(t('Gambar tak dapat dibaca'))}}});
+}
+function shrink(file,max){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
+function dataURLtoBlob(u){const [h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.match(/:(.*?);/)[1]})}
+
+/* ---------- premium ---------- */
+function b64urlToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
+const normEmail=e=>String(e||'').trim().toLowerCase();
+async function verifyPro(email,code){
+  if(!window.crypto?.subtle)throw new Error('nocrypto');
+  const c=String(code||'').replace(/\s+/g,'');if(!/^SM1-[A-Za-z0-9_-]{80,90}$/.test(c))return false;
+  const key=await crypto.subtle.importKey('jwk',PRO_PUBLIC_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64urlToBytes(c.slice(4)),new TextEncoder().encode('simanja-premium:v1:'+normEmail(email)));
+}
+function needPro(fn){if(PRO)return fn();paywall()}
+function paywall(){
+  openSheet(`${headPlain('')}<div class="pw-hero"><img src="icon-192.png" alt=""><h2>${t('Si Manja Premium')}</h2><div class="price">${PRICE}<small>${t('sekali bayar, untuk seumur hidup')}</small></div></div>
+    ${!PRO?`<p class="center small-note" style="margin:-4px 0 10px">${t('Feature ini sebahagian dari Premium.')}</p>`:''}
+    <div class="card"><ul class="plist">${PRO_LIST.map(l=>`<li><span>✓</span>${t(l)}</li>`).join('')}</ul></div>
+    <p class="small-note center">${t('Semua feature percuma kekal percuma selamanya. Premium membantu kami terus menambah baik Si Manja.')}</p>
+    <button class="btn block" data-act="buy">${t('Beli Premium')} · ${PRICE}</button><button class="btn soft block" data-act="enterCode">${t('Saya dah ada kod')}</button>`);
+}
+function buySheet(){
+  openSheet(`<button class="back" data-act="paywall">‹ ${t('Si Manja Premium')}</button>${headPlain(t('Cara beli Premium'))}
+   <ol class="steps">
+    <li><b>${t('Imbas QR DuitNow')}</b><p class="small-note">${t('Bayar <b>{p}</b> guna app bank atau e-wallet anda.',{p:PRICE})}</p><img class="qr" src="duitnow-qr.png" alt="DuitNow QR"><button class="btn soft small" data-act="saveQR" style="display:flex;margin:0 auto">${t('Simpan gambar QR')}</button><p class="small-note center" style="margin-top:8px">${t('Tip: simpan gambar QR, kemudian buka app bank dan pilih “Scan from gallery”.')}</p></li>
+    <li><b>${t('Hantar resit melalui email')}</b><p class="small-note" style="margin-bottom:8px">${t('Masukkan email anda. Kod Premium akan dihantar ke email ini.')}</p><input type="email" id="buyEmail" inputmode="email" autocomplete="email" placeholder="${t('Email anda')}"><button class="btn block" data-act="mailReceipt">${t('Buka email & lampirkan resit')}</button></li>
+    <li><b>${t('Masukkan kod')}</b><p class="small-note">${t('Kami akan balas dengan kod dalam masa {h} jam. Masukkan kod di “Saya dah ada kod”.',{h:SUPPORT_HOURS})}</p><button class="btn soft block" data-act="enterCode">${t('Saya dah ada kod')}</button></li>
+   </ol>`);
+}
+function codeSheet(){
+  openSheet(`<button class="back" data-act="paywall">‹ ${t('Si Manja Premium')}</button>${headPlain(t('Aktifkan Premium'))}
+    <p class="small-note" style="margin-bottom:14px">${t('Masukkan email dan kod yang anda terima. Kalau tukar telefon, guna email dan kod yang sama.')}</p>
+    <label class="field"><span>Email</span><input type="email" id="proEmail" inputmode="email" autocomplete="email" value="${esc(S.pro?.email||'')}"></label>
+    <label class="field"><span>${t('Kod Premium')}</span><textarea id="proCode" rows="3" class="codebox" placeholder="SM1-..." autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
+    <button class="btn block" id="proGo">${t('Aktifkan Premium')}</button>`,()=>{
+    $('#proGo').onclick=async()=>{const email=normEmail($('#proEmail').value),code=$('#proCode').value.replace(/\s+/g,'');
+      if(!/^\S+@\S+\.\S+$/.test(email))return toast(t('Masukkan email yang betul'));
+      try{if(await verifyPro(email,code)){S.pro={email,code};PRO=true;save();closeSheet();render();toast(t('Premium aktif! Terima kasih'))}else toast(t('Kod tak sepadan dengan email ini. Semak semula atau email kami.'))}
+      catch(e){toast(t('Pelayar ini tak dapat semak kod. Cuba buka Si Manja dalam Safari atau Chrome terkini.'))}};
+  });
+}
+function mailReceipt(){
+  const email=normEmail($('#buyEmail').value);if(!/^\S+@\S+\.\S+$/.test(email))return toast(t('Masukkan email yang betul'));
+  if(CONTACT_EMAIL.includes('contoh.com'))return toast(t('Email penjual belum ditetapkan.'));
+  const subject=t('Saya nak beli Si Manja Premium');
+  const body=[t('Saya dah bayar {p} untuk Si Manja Premium.',{p:PRICE}),t('Email untuk kod Premium: {e}',{e:email}),'',t('(Sila lampirkan screenshot resit bayaran)')].join('\n');
+  location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+
+/* ---------- entries ---------- */
+function upsert(entry,obj){
+  const hadPhoto=entry?.d?.photo;
+  if(entry)Object.assign(entry,obj);
+  else{S.entries.push({id:uid(),b:baby().id,...obj});if(S.entries.length===1)askPersist()}
+  if(obj.d?.photo&&obj.d.photo!==hadPhoto)S.photosSinceBackup=(S.photosSinceBackup||0)+1;
+  save();render();
+}
+function delEntry(entry){
+  if(!confirm(t('Padam rekod ini?')))return;
+  const i=S.entries.indexOf(entry);if(i<0)return;S.entries.splice(i,1);save();closeSheet();render();
+  toast(t('Rekod dipadam'),t('Batal'),()=>{S.entries.splice(i,0,entry);save();render()});
+}
+
+/* ---------- feature sheets ---------- */
+function openFeature(k){const F=FMAP[k];if(F.pro&&!PRO)return paywall();if(F.kind==='feed')return feedSheet();if(F.kind==='timer')return timerSheet(k);if(F.kind==='quick')return quickSheet(k);if(F.kind==='teeth')return teethSheet();if(F.kind==='monthly')return albumSheet();return formSheet(k)}
+function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const F=FMAP[e.k];if(!F)return;if(e.k==='feed')return feedEdit(e);if(F.kind==='timer')return timerEdit(e);formSheet(e.k,e)}
+
+function formSheet(k,entry){
+  const F=FMAP[k],d=entry?.d||{},fields=F.fields||[];
+  openSheet(`${head(F.emoji,entry?t('Ubah rekod'):t(F.label))}<form id="fm">${fields.map(f=>fieldHTML(f,d[f.k])).join('')}
+    ${d.photo?`<button type="button" class="btn soft small" data-savephoto style="margin:-4px 0 14px">${t('Simpan ke Gallery')}</button>`:''}
+    ${k==='temp'?'<p class="hint" id="tempHint"></p>':''}
+    <label class="field"><span>${t('Masa')}</span><input id="f_time" type="datetime-local" value="${toLocalInput(entry?.t||Date.now())}"></label>
+    <label class="field"><span>${k==='note'?t('Nota'):t('Nota (pilihan)')}</span><textarea id="f_note" rows="${k==='note'?5:2}" placeholder="${k==='note'?t('Tulis apa sahaja...'):''}">${esc(entry?.note||'')}</textarea></label>
+    <button class="btn block" type="submit">${t('Simpan')}</button>
+    ${entry?`<button class="btn ghost block" type="button" data-del>${t('Padam rekod ini')}</button>`:''}</form>`,sh=>{
+    wireForm(sh);
+    if(d.photo&&$('#f_photo'))$('#f_photo').value=d.photo;
+    sh.querySelector('[data-savephoto]')?.addEventListener('click',()=>savePhoto($('#f_photo').value||d.photo,d.title||'si-manja'));
+    if(k==='temp'){const inp=$('#f_c'),upd=()=>{const v=+inp.value;$('#tempHint').textContent=v>=38?t('38°C ke atas dikira demam. Bayi bawah 3 bulan yang demam perlu jumpa doktor segera. Jika risau, hubungi doktor.'):''};inp.addEventListener('input',upd);upd()}
+    $('#fm').addEventListener('submit',ev=>{ev.preventDefault();const nd={};
+      let badF=null;fields.forEach(f=>{let v=$('#f_'+f.k).value;if(f.type==='number'){v=v===''?'':+v;if(v!==''&&!badF&&(isNaN(v)||(f.lo!=null&&v<f.lo)||(f.hi!=null&&v>f.hi)))badF={f,v}}if(v!==''&&v!=null)nd[f.k]=v});
+      if(badF){$('#f_'+badF.f.k).focus();return toast(t('{f} {v} {u} nampak luar biasa. Sila semak semula.',{f:t(badF.f.label),v:badF.v,u:badF.f.unit||''}))}
+      const note=$('#f_note').value.trim();
+      if(k==='note'&&!note)return toast(t('Tulis nota dulu ya'));
+      if(fields.length&&!Object.keys(nd).length&&!note)return toast(t('Isi sekurang-kurangnya satu maklumat'));
+      upsert(entry,{k,t:fromLocalInput($('#f_time').value)||Date.now(),d:nd,note});closeSheet();toast(t('Disimpan'))});
+    sh.querySelector('[data-del]')?.addEventListener('click',()=>delEntry(entry));
+  });
+}
+function savePhoto(url,name){if(!url)return;const fn=`${String(name).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'si-manja'}-${todayISO()}.jpg`;shareOrDownload(dataURLtoBlob(url),fn,'image/jpeg')}
+function quickSheet(k){
+  const F=FMAP[k],opts=F.fields[0].options;
+  openSheet(`${head(F.emoji,t(F.label))}<p class="muted center" style="margin-bottom:12px">${t('Tekan satu, terus disimpan')}</p>
+    <div class="bigchoices">${opts.map(o=>`<button class="big" data-v="${esc(o)}"><span>${F.emojis[o]}</span>${esc(t(o))}</button>`).join('')}</div>
+    <label class="field"><span>${t('Masa')}</span><input id="f_time" type="datetime-local" value="${toLocalInput(Date.now())}"></label>
+    <label class="field"><span>${t('Nota (pilihan)')}</span><textarea id="f_note" rows="2" placeholder="${t('cth: warna, ruam')}"></textarea></label>`,sh=>{
+    $$('.big',sh).forEach(btn=>btn.onclick=()=>{upsert(null,{k,t:fromLocalInput($('#f_time').value)||Date.now(),d:{kind:btn.dataset.v},note:$('#f_note').value.trim()});closeSheet();toast(t('{k} direkod',{e:F.emoji,k:t(btn.dataset.v)}))});
+  });
+}
+function rangeFields(a,b){return `<div class="row2"><label class="field"><span>${t('Mula')}</span><input id="f_start" type="datetime-local" value="${toLocalInput(a)}"></label><label class="field"><span>${t('Tamat')}</span><input id="f_end" type="datetime-local" value="${toLocalInput(b)}"></label></div>`}
+function readRange(){const a=fromLocalInput($('#f_start').value),b=fromLocalInput($('#f_end').value);if(!a||!b||b<=a){toast(t('Masa tamat mesti selepas masa mula'));return null}if(b-a>24*HOUR){toast(t('Tempoh lebih 24 jam. Sila semak semula.'));return null}if(b>Date.now()+5*MIN){toast(t('Masa tamat belum berlaku lagi.'));return null}return [a,b]}
+function timerSheet(k){
+  const F=FMAP[k],T=timers(),r=T[k];
+  if(r){openSheet(`${head(F.emoji,t(F.label))}<div class="bigclock" data-since="${r.start}">${fmtClock(Date.now()-r.start)}</div><p class="center muted">${t('Mula {t}',{t:fmtTime(r.start)})}</p>
+      <button class="btn block" data-stop>${t(F.stopLabel)}</button><button class="btn ghost block" data-cancel>${t('Batal (tak simpan)')}</button>`,sh=>{
+      sh.querySelector('[data-stop]').onclick=()=>{const end=Date.now();delete T[k];upsert(null,{k,t:r.start,end,d:{},note:''});closeSheet();toast(t('{d} direkod',{e:F.emoji,d:fmtDur(end-r.start)}))};
+      sh.querySelector('[data-cancel]').onclick=()=>{if(confirm(t('Batalkan pemasa tanpa simpan?'))){delete T[k];save();closeSheet();render()}};
+    });return}
+  openSheet(`${head(F.emoji,t(F.label))}<button class="btn block" data-start style="padding:20px">${t('{x} sekarang',{x:t(F.startLabel)})}</button>
+    <div class="or">${t('atau rekod manual')}</div>${rangeFields(Date.now()-30*MIN,Date.now())}
+    <label class="field"><span>${t('Nota (pilihan)')}</span><textarea id="f_note" rows="2"></textarea></label>
+    <button class="btn soft block" data-manual>${t('Simpan rekod manual')}</button>`,sh=>{
+    sh.querySelector('[data-start]').onclick=()=>{T[k]={start:Date.now()};save();closeSheet();render();toast(t('Pemasa bermula'))};
+    sh.querySelector('[data-manual]').onclick=()=>{const r2=readRange();if(!r2)return;upsert(null,{k,t:r2[0],end:r2[1],d:{},note:$('#f_note').value.trim()});closeSheet();toast(t('Disimpan'))};
+  });
+}
+function timerEdit(e){
+  const F=FMAP[e.k];
+  openSheet(`${head(F.emoji,t('Ubah rekod'))}${rangeFields(e.t,e.end||e.t+30*MIN)}<label class="field"><span>${t('Nota (pilihan)')}</span><textarea id="f_note" rows="2">${esc(e.note||'')}</textarea></label>
+    <button class="btn block" data-save>${t('Simpan')}</button><button class="btn ghost block" data-del>${t('Padam rekod ini')}</button>`,sh=>{
+    sh.querySelector('[data-save]').onclick=()=>{const r=readRange();if(!r)return;upsert(e,{t:r[0],end:r[1],note:$('#f_note').value.trim()});closeSheet();toast(t('Dikemas kini'))};
+    sh.querySelector('[data-del]').onclick=()=>delEntry(e);
+  });
+}
+function feedSheet(){
+  const F=FMAP.feed,T=timers(),f=T.feed,last=myEntries('feed')[0],ls=last?.d?.last;
+  openSheet(`${head(F.emoji,t('Susu Badan'))}
+    <p class="center muted">${f?t('Tekan sebelah lain untuk tukar. Tekan sebelah yang sama untuk rehat sekejap.'):(ls?t('Kali terakhir habis di sebelah <b>{s}</b> · {a}',{s:t(ls==='L'?'kiri':'kanan'),a:ago(last.end||last.t)}):t('Tekan sebelah untuk mula'))}</p>
+    <div class="sides">${['L','R'].map(s=>`<button class="side ${f?.side===s?'on':''}" data-side="${s}"><small>${t(s==='L'?'Kiri':'Kanan')}</small><b data-feed${s.toLowerCase()}>${fmtClock(f?sideMs(f,s):0)}</b></button>`).join('')}</div>
+    ${f?`<p class="center total">${t('Jumlah')} <b data-feedclock>${fmtClock(feedTotal(f))}</b></p><button class="btn block" data-done>${t('Selesai & simpan')}</button><button class="btn ghost block" data-cancel>${t('Batal (tak simpan)')}</button>`
+       :`<div class="or">${t('atau rekod manual')}</div><div class="row2"><label class="field"><span>${t('Kiri')}</span><div class="unit"><input id="f_L" type="number" inputmode="numeric" min="0"><em>${t('minit')}</em></div></label><label class="field"><span>${t('Kanan')}</span><div class="unit"><input id="f_R" type="number" inputmode="numeric" min="0"><em>${t('minit')}</em></div></label></div>
+         <label class="field"><span>${t('Masa mula')}</span><input id="f_time" type="datetime-local" value="${toLocalInput(Date.now()-20*MIN)}"></label><button class="btn soft block" data-manual>${t('Simpan rekod manual')}</button>`}`,sh=>{
+    $$('[data-side]',sh).forEach(btn=>btn.onclick=()=>{
+      const s=btn.dataset.side,now=Date.now();let cur=T.feed;
+      if(!cur)cur=T.feed={start:now,L:0,R:0,side:s,segStart:now,lastSide:s};
+      else{if(cur.side)cur[cur.side]+=now-cur.segStart;cur.side=cur.side===s?null:s;cur.segStart=now;if(cur.side)cur.lastSide=cur.side}
+      save();render();feedSheet();
+    });
+    sh.querySelector('[data-done]')?.addEventListener('click',()=>{const cur=T.feed,now=Date.now();if(cur.side)cur[cur.side]+=now-cur.segStart;delete T.feed;
+      upsert(null,{k:'feed',t:cur.start,end:now,d:{L:Math.round(cur.L/1000),R:Math.round(cur.R/1000),last:cur.lastSide},note:''});closeSheet();toast(t('Penyusuan direkod'))});
+    sh.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(confirm(t('Batalkan tanpa simpan?'))){delete T.feed;save();closeSheet();render()}});
+    sh.querySelector('[data-manual]')?.addEventListener('click',()=>{const L=Math.round((+$('#f_L').value||0)*60),R=Math.round((+$('#f_R').value||0)*60);if(!L&&!R)return toast(t('Isi minit kiri atau kanan'));if(L>180*60||R>180*60||L<0||R<0)return toast(t('Minit nampak luar biasa. Sila semak semula.'));
+      const tm=fromLocalInput($('#f_time').value)||Date.now();upsert(null,{k:'feed',t:tm,end:tm+(L+R)*1000,d:{L,R,last:R&&!L?'R':L&&!R?'L':null},note:''});closeSheet();toast(t('Disimpan'))});
+  });
+}
+function feedEdit(e){
+  const d=e.d||{};
+  openSheet(`${head(FMAP.feed.emoji,t('Ubah rekod'))}<div class="row2"><label class="field"><span>${t('Kiri')}</span><div class="unit"><input id="f_L" type="number" inputmode="decimal" min="0" value="${d.L?+(d.L/60).toFixed(1):''}"><em>${t('minit')}</em></div></label><label class="field"><span>${t('Kanan')}</span><div class="unit"><input id="f_R" type="number" inputmode="decimal" min="0" value="${d.R?+(d.R/60).toFixed(1):''}"><em>${t('minit')}</em></div></label></div>
+    <label class="field"><span>${t('Masa mula')}</span><input id="f_time" type="datetime-local" value="${toLocalInput(e.t)}"></label><label class="field"><span>${t('Nota (pilihan)')}</span><textarea id="f_note" rows="2">${esc(e.note||'')}</textarea></label>
+    <button class="btn block" data-save>${t('Simpan')}</button><button class="btn ghost block" data-del>${t('Padam rekod ini')}</button>`,sh=>{
+    sh.querySelector('[data-save]').onclick=()=>{const L=Math.round((+$('#f_L').value||0)*60),R=Math.round((+$('#f_R').value||0)*60),tm=fromLocalInput($('#f_time').value)||e.t;upsert(e,{t:tm,end:tm+(L+R)*1000,d:{...d,L,R},note:$('#f_note').value.trim()});closeSheet();toast(t('Dikemas kini'))};
+    sh.querySelector('[data-del]').onclick=()=>delEntry(e);
+  });
+}
+
+/* ---------- sleep estimate (free) ---------- */
+function sleepEstimate(){
+  const b=baby(),T=timers();if(T.sleep)return null;
+  const a=ageMonths(b.dob);
+  if(!a)return {msg:t('Masukkan tarikh lahir untuk dapat anggaran')};
+  if(a.mo>=12)return {msg:t('Anggaran untuk bayi bawah 12 bulan')};
+  const last=myEntries('sleep').find(e=>e.end);
+  if(!last||Date.now()-last.end>12*HOUR)return {msg:t('Rekod tidur dulu untuk dapat anggaran')};
+  const w=WAKE.find(x=>a.mo<x[0])||WAKE[WAKE.length-1];
+  return {wake:last.end,from:last.end+w[1]*MIN,to:last.end+w[2]*MIN,late:Date.now()>last.end+w[2]*MIN};
+}
+function estHTML(){
+  const e=sleepEstimate();if(!e)return '';
+  const main=e.msg?`<b style="font-size:15px">${e.msg}</b>`:(e.late?`<b>${t('Mungkin dah mengantuk')}</b>`:`<b>${fmtTime(e.from)} – ${fmtTime(e.to)}</b>`);
+  const sub=e.msg?'':`<small>${t('Bangun {t}',{t:fmtTime(e.wake)})} · <span data-awake="${e.wake}">${t('Berjaga {d}',{d:fmtDur(Date.now()-e.wake)})}</span></small>`;
+  return `<button class="est" data-act="estInfo"><span class="ic">🌙</span><span class="txt"><small>${t('Anggaran tidur seterusnya')}</small>${main}${sub}</span><span class="free">${t('Percuma')}</span></button>`;
+}
+function estInfo(){
+  openSheet(`${headPlain(t('Bagaimana anggaran ini dikira?'))}<div class="card"><p>${t('Si Manja ambil masa baby bangun dari rekod tidur terakhir, kemudian tambah julat “masa jaga” yang biasa untuk umur baby.')}</p>
+   <p style="margin-top:10px"><b>${t('Julat masa jaga ikut umur (sumber: Cleveland Clinic):')}</b></p>
+   <ul style="padding-left:20px;margin:6px 0 0">${['0–1 bulan: 30–60 minit','1–3 bulan: 1–2 jam','3–5 bulan: 1¼–2½ jam','5–7 bulan: 2–4 jam','7–10 bulan: 2½–4½ jam','10–12 bulan: 3–6 jam'].map(x=>`<li>${t(x)}</li>`).join('')}</ul></div>
+   <p class="small-note">${t('Ini anggaran umum sahaja. Setiap bayi berbeza, jadi ikut tanda mengantuk si kecil (menguap, gosok mata, meragam). Bukan nasihat perubatan.')}</p>`);
+}
+
+/* ---------- teeth ---------- */
+function toothInfo(id){const j=id[0],i=+id.slice(1),ty=TT[i];return {name:`${t(TNAME[ty])} ${t(j==='u'?'atas':'bawah')} ${t(i<5?'kanan':'kiri')}`,age:t('{m} bulan',{m:TAGE[j][ty]})}}
+function teethSVG(map){
+  let s='';const count=Object.keys(map).length;
+  ['u','l'].forEach(j=>TT.forEach((ty,i)=>{
+    const a=Math.PI*(0.1+0.8*i/9),x=170-135*Math.cos(a),y=j==='u'?178-118*Math.sin(a):222+118*Math.sin(a);
+    const deg=(j==='u'?1:-1)*(a*180/Math.PI-90)*0.85,m=ty[0]==='m',w=m?36:28,h=m?34:32,id=j+i,on=map[id];
+    s+=`<g class="tooth ${on?'on':''}" data-tooth="${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${m?12:11}"/>${on?'<text y="6" text-anchor="middle">✓</text>':''}</g>`;
+  }));
+  return `<svg class="teeth" viewBox="0 0 340 400" role="img" aria-label="${count} / 20">${s}<text x="170" y="200" class="tcount" text-anchor="middle">${count}<tspan class="tof"> / 20</tspan></text><text x="170" y="224" class="tlabel" text-anchor="middle">${t('gigi dah tumbuh')}</text><text x="170" y="26" class="tjaw" text-anchor="middle">${t('Atas')}</text><text x="170" y="394" class="tjaw" text-anchor="middle">${t('Bawah')}</text></svg>`;
+}
+function teethSheet(){
+  const b=baby(),map=(S.teeth[b.id]=S.teeth[b.id]||{});
+  const list=Object.entries(map).sort((x,y)=>x[1].localeCompare(y[1]));
+  openSheet(`${head('🦷',t('Peta Gigi'))}<p class="center muted">${t('Tekan gigi untuk tanda tarikh ia tumbuh')}</p>${teethSVG(map)}
+    <div class="tlist">${list.length?list.map(([id,dt],n)=>`<div class="item" data-tooth="${id}" style="cursor:pointer"><span class="ic">🦷</span><span class="txt"><b>${t('Gigi #{n}',{n:n+1})}</b><small>${toothInfo(id).name}</small></span><time>${shortDate(new Date(dt+'T00:00').getTime())}</time></div>`).join(''):`<p class="center muted small-note">${t('Belum ada gigi lagi. Biasanya gigi pertama tumbuh sekitar 6–10 bulan.')}</p>`}</div>`,sh=>{
+    $$('[data-tooth]',sh).forEach(g=>g.addEventListener('click',()=>toothSheet(g.dataset.tooth)));
+  });
+}
+function toothSheet(id){
+  const b=baby(),map=S.teeth[b.id],info=toothInfo(id),cur=map[id];
+  openSheet(`<button class="back" data-back>${t('‹ Peta gigi')}</button>${head('🦷',info.name)}<p class="muted" style="margin-bottom:14px">${t('Biasanya tumbuh pada umur <b>{a}</b>. Setiap bayi berbeza, jadi lambat atau awal sikit itu biasa.',{a:info.age})}</p>
+    <label class="field"><span>${t('Tarikh tumbuh')}</span><input id="f_td" type="date" value="${cur||todayISO()}"></label>
+    <button class="btn block" data-save>${cur?t('Kemas kini'):t('Tanda dah tumbuh')}</button>${cur?`<button class="btn ghost block" data-clear>${t('Buang tanda')}</button>`:''}`,sh=>{
+    sh.querySelector('[data-back]').onclick=teethSheet;
+    sh.querySelector('[data-save]').onclick=()=>{const v=$('#f_td').value;if(!v)return toast(t('Pilih tarikh'));const isNew=!cur;map[id]=v;save();render();teethSheet();if(isNew)toast(t('Gigi ke-{n}! Tahniah',{n:Object.keys(map).length}))};
+    sh.querySelector('[data-clear]')?.addEventListener('click',()=>{delete map[id];save();render();teethSheet()});
+  });
+}
+
+/* ---------- monthly photos + one-year recap ---------- */
+const monthsOf=()=>(S.monthly[baby().id]=S.monthly[baby().id]||{});
+function monthDate(b,m){if(!b.dob)return todayISO();const d=new Date(b.dob+'T00:00'),day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()!==day)d.setDate(0);const iso=isoDate(d.getTime());return iso>todayISO()?todayISO():iso}
+function albumSheet(){
+  const b=baby(),M=monthsOf(),n=Object.keys(M).length;
+  let cells='';for(let m=1;m<=12;m++){const x=M[m];cells+=`<button class="mcell ${x?'has':''}" data-m="${m}">${x?`<img src="${x.p}" alt="">`:'<span class="plus">+</span>'}<span class="ml"><b>${t('Bulan {m}',{m})}</b>${x?`<small>${shortDate(new Date(x.d+'T00:00').getTime())}</small>`:''}</span></button>`}
+  openSheet(`${head('📸',t('Gambar Bulanan'))}<p class="small-note" style="margin:-6px 2px 12px">${t('Satu gambar setiap bulan. Tengok si kecil membesar dari bulan ke bulan.')}</p><div class="mgrid">${cells}</div>
+   <button class="btn block" data-recap ${n<2?'disabled':''}>${t('Tonton recap')}${PRO?'':' 🔒'}</button>${n<2?`<p class="center small-note" style="margin-top:8px">${t('Tambah sekurang-kurangnya 2 gambar untuk recap.')}</p>`:''}`,sh=>{
+    $$('.mcell',sh).forEach(c=>c.onclick=()=>monthSheet(+c.dataset.m));
+    sh.querySelector('[data-recap]').onclick=()=>openRecap();
+  });
+}
+function monthSheet(m){
+  const b=baby(),M=monthsOf(),x=M[m];
+  openSheet(`<button class="back" data-back>‹ ${t('Gambar Bulanan')}</button>${head('📸',t('{n} · Bulan {m}',{n:esc(b.name),m}))}
+   <div class="field"><div class="photo big" id="f_mp_box">${x?`<img src="${x.p}" alt="">`:`<em>${t('Tekan untuk ambil atau pilih gambar')}</em>`}</div><input type="file" accept="image/*" id="f_mp_file" hidden><input type="hidden" id="f_mp" value=""></div>
+   <label class="field"><span>${t('Tarikh gambar')}</span><input id="f_md" type="date" value="${x?.d||monthDate(b,m)}" max="${todayISO()}"></label>
+   <button class="btn block" data-save>${t('Simpan')}</button>
+   ${x?`<button class="btn soft block" data-gal>${t('Simpan ke Gallery')}</button><button class="btn ghost block" data-del>${t('Buang gambar')}</button>`:''}`,sh=>{
+    wireForm(sh);if(x)$('#f_mp').value=x.p;
+    sh.querySelector('[data-back]').onclick=albumSheet;
+    sh.querySelector('[data-save]').onclick=()=>{const p=$('#f_mp').value;if(!p)return toast(t('Pilih gambar dulu'));const isNew=!x||x.p!==p;M[m]={p,d:$('#f_md').value||monthDate(b,m)};if(isNew)S.photosSinceBackup=(S.photosSinceBackup||0)+1;save();render();albumSheet();toast(t('Gambar bulan {m} disimpan',{m}))};
+    sh.querySelector('[data-gal]')?.addEventListener('click',()=>savePhoto(x.p,`${b.name}-bulan-${m}`));
+    sh.querySelector('[data-del]')?.addEventListener('click',()=>{if(!confirm(t('Buang gambar bulan {m}?',{m})))return;delete M[m];save();render();albumSheet()});
+  });
+}
+function monthlyCardHTML(){
+  if(!S.features.find(f=>f.k==='monthly')?.on)return '';
+  const b=baby(),a=ageMonths(b.dob);if(!a)return '';
+  const M=S.monthly[b.id]||{},n=esc(b.name);
+  if(a.mo>=12&&a.mo<13&&!S.dismiss[b.id+'-bday']&&Object.keys(M).length>=2)
+    return `<div class="notice mcard"><div><b>${t('Selamat hari jadi pertama, {n}!',{n})}</b><p>${t('Recap setahun {n} dah sedia. Tonton gambar dari bulan 1 hingga 12.',{n})}</p><div class="acts"><button class="btn small" data-act="recap">${t('Tonton recap')}${PRO?'':' 🔒'}</button><button class="btn small soft" data-act="dismiss" data-key="${b.id}-bday" style="background:var(--card)">${t('Nanti')}</button></div></div></div>`;
+  if(a.mo>=1&&a.mo<=12&&a.d<=3&&!M[a.mo]&&!S.dismiss[b.id+'-m'+a.mo])
+    return `<div class="notice mcard"><div><b>${a.d===0?t('{n} cukup {m} bulan hari ni!',{n,m:a.mo}):t('{n} dah cukup {m} bulan!',{n,m:a.mo})}</b><p>${t('Ambil gambar bulanan untuk album si kecil.')}</p><div class="acts"><button class="btn small" data-act="monthShot" data-m="${a.mo}">${t('Ambil gambar')}</button><button class="btn small soft" data-act="dismiss" data-key="${b.id}-m${a.mo}" style="background:var(--card)">${t('Nanti')}</button></div></div></div>`;
+  return '';
+}
+
+/* Original lullaby (written for Si Manja), music-box style, 3/4 time. */
+const NOTE={C3:130.81,F3:174.61,G3:196,A3:220,C4:261.63,D4:293.66,E4:329.63,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+const MEL=[[['E5',2],['G5',1]],[['A4',2],['C5',1]],[['E5',1],['D5',1],['C5',1]],[['D5',2],['B4',1]],[['C5',2],['E5',1]],[['E5',2],['C5',1]],[['D5',1],['E5',1],['D5',1]],[['C5',3]],
+           [['G4',1],['C5',1],['E5',1]],[['F5',2],['E5',1]],[['E5',1],['D5',1],['C5',1]],[['C5',2],['A4',1]],[['A4',1],['C5',1],['F5',1]],[['E5',2],['C5',1]],[['D5',2],['B4',1]],[['C5',3]]];
+NOTE.G4=392;
+const CHORD={C:['C3','G3','E4'],F:['F3','C4','A4'],G:['G3','D4','B4'],Am:['A3','E4','C5']};
+const BARS=['C','F','C','G','Am','C','G','C','C','F','C','Am','F','C','G','C'];
+function playLullaby(ac,out,t0,total){
+  const beat=0.75,bar=beat*3,tone=(f,at,g,len)=>{if(at>t0+total)return;[[f,'sine',g],[f*2,'sine',g*.22],[f*3,'triangle',g*.05]].forEach(([fr,ty,gg])=>{const o=ac.createOscillator(),v=ac.createGain();o.type=ty;o.frequency.value=fr;v.gain.setValueAtTime(0.0001,at);v.gain.exponentialRampToValueAtTime(gg,at+0.012);v.gain.exponentialRampToValueAtTime(0.0001,at+len);o.connect(v).connect(out);o.start(at);o.stop(at+len+0.05)})};
+  for(let loop=0;loop*bar*16<total;loop++)BARS.forEach((c,i)=>{const s=t0+(loop*16+i)*bar;if(s>t0+total)return;const ch=CHORD[c];
+    tone(NOTE[ch[0]],s,.16,2.2);tone(NOTE[ch[1]],s+beat,.08,1.4);tone(NOTE[ch[2]],s+beat*2,.08,1.4);
+    let b=0;MEL[i].forEach(([n,len])=>{tone(NOTE[n],s+b*beat,.2,Math.min(2.4,len*beat*1.6));b+=len})});
+}
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function wrapText(c,txt,x,y,maxW,lh){const words=String(txt).split(' ');let line='',lines=[];words.forEach(w=>{const tt=line?line+' '+w:w;if(c.measureText(tt).width>maxW&&line){lines.push(line);line=w}else line=tt});lines.push(line);lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return lines.length}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function openRecap(){
+  if(!PRO)return paywall();
+  const b=baby(),M=S.monthly[b.id]||{},ms=Object.keys(M).map(Number).sort((x,y)=>x-y);
+  if(ms.length<2)return toast(t('Tambah sekurang-kurangnya 2 gambar untuk recap.'));
+  closeSheet();const age=ageMonths(b.dob),bday=age&&age.mo>=12;if(bday){S.dismiss[b.id+'-bday']=1;save();render()}
+  const ov=document.createElement('div');ov.id='recap';
+  ov.innerHTML=`<div class="rc-top"><div class="rc-bar"><i></i></div><button class="rc-x" aria-label="${t('Tutup')}">✕</button></div><canvas width="720" height="1280"></canvas><p class="rc-hint">${t('Tekan skrin untuk jeda')}</p>
+   <div class="rc-ctl"><button class="btn" data-rc="play">${t('Main semula')}</button><button class="btn soft" data-rc="mute">${t('Bunyi: Hidup')}</button><button class="btn soft" data-rc="save">${t('Simpan video')}</button></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const cv=ov.querySelector('canvas'),c=cv.getContext('2d'),bar=ov.querySelector('.rc-bar i'),hint=ov.querySelector('.rc-hint');
+  let AC=null,speaker=null,master=null,t0=0,raf=0,muted=false,rec=null,closed=false;
+  const AudioC=window.AudioContext||window.webkitAudioContext;
+  const newAudio=()=>{try{AC&&AC.close()}catch(e){}AC=AudioC?new AudioC():null;if(AC){AC.resume();master=AC.createGain();const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;speaker=AC.createGain();speaker.gain.value=muted?0:1;master.connect(lp);lp.connect(speaker);speaker.connect(AC.destination);master._lp=lp}};
+  newAudio();
+  await Promise.all([document.fonts?.load('600 80px Fredoka'),document.fonts?.load('800 40px Nunito')].map(p=>p&&p.catch(()=>{})));
+  const logo=await loadImg('icon-512.png');
+  const slides=[{k:'intro'}];for(const m of ms){const img=await loadImg(M[m].p);if(img)slides.push({k:'photo',m,img,d:M[m].d})}slides.push({k:'outro'});
+  const DUR={intro:3,photo:3.2,outro:4.2},XF=.7;let acc=0;slides.forEach(s=>{s.s=acc;acc+=DUR[s.k]});const total=acc;
+  const name=b.name,lastM=ms[ms.length-1];
+  function bg(){const g=c.createLinearGradient(0,0,0,1280);g.addColorStop(0,'#FFEADF');g.addColorStop(1,'#FFD3D9');c.fillStyle=g;c.fillRect(0,0,720,1280);c.fillStyle='rgba(255,255,255,.35)';[[110,170,60],[640,300,38],[600,1120,80],[90,1050,34]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()})}
+  function foot(){c.fillStyle='#8A6A66';c.font='800 26px Nunito,sans-serif';c.textAlign='center';c.fillText('Si Manja by GetKanaya',360,1232)}
+  function draw(s,p){
+    bg();c.textAlign='center';
+    if(s.k==='photo'){
+      c.fillStyle='#4A2622';c.font='800 40px Nunito,sans-serif';c.fillText(name,360,120);
+      const x=70,y=170,w=580,h=770;c.save();c.shadowColor='rgba(120,60,50,.25)';c.shadowBlur=30;c.fillStyle='#fff';rr(c,x-14,y-14,w+28,h+28,40);c.fill();c.restore();
+      c.save();rr(c,x,y,w,h,28);c.clip();const im=s.img,sc=Math.max(w/im.width,h/im.height)*(1.02+.08*p),dw=im.width*sc,dh=im.height*sc,dir=s.m%2?1:-1;
+      c.drawImage(im,x+(w-dw)/2+dir*18*(p-.5),y+(h-dh)/2,dw,dh);c.restore();
+      c.fillStyle='#4A2622';c.font='600 84px Fredoka,Nunito,sans-serif';c.fillText(t('Bulan {m}',{m:s.m}),360,1062);
+      c.fillStyle='#6B5A57';c.font='800 34px Nunito,sans-serif';c.fillText(longDate(new Date(s.d+'T00:00').getTime()),360,1114);
+    }else{
+      if(logo){const sz=280*(1+.04*Math.sin(p*3.14));c.save();rr(c,360-sz/2,300-(sz-280)/2,sz,sz,64);c.clip();c.drawImage(logo,360-sz/2,300-(sz-280)/2,sz,sz);c.restore()}
+      c.fillStyle='#4A2622';c.font='600 80px Fredoka,Nunito,sans-serif';
+      if(s.k==='intro'){wrapText(c,bday?t('Setahun {n}',{n:name}):t('{m} bulan bersama {n}',{m:lastM,n:name}),360,760,620,92)}
+      else{c.font='800 44px Nunito,sans-serif';c.fillStyle='#6B5A57';c.fillText(bday?t('Selamat hari jadi pertama,'):t('Terus membesar dengan sihat,'),360,730);c.fillStyle='#4A2622';c.font='600 92px Fredoka,Nunito,sans-serif';wrapText(c,name+'!',360,840,620,100)}
+    }
+    foot();
+  }
+  function frame(tm){
+    let i=slides.findIndex(s=>tm>=s.s&&tm<s.s+DUR[s.k]);if(i<0)i=slides.length-1;const s=slides[i],p=Math.min(1,(tm-s.s)/DUR[s.k]);
+    c.globalAlpha=1;if(i>0&&tm-s.s<XF){const pv=slides[i-1];draw(pv,1);c.globalAlpha=(tm-s.s)/XF}draw(s,p);c.globalAlpha=1;
+    bar.style.width=Math.min(100,tm/total*100)+'%';
+  }
+  const now=()=>AC?AC.currentTime:performance.now()/1000;
+  function loop(){if(closed)return;const tm=now()-t0;if(tm>=total){frame(total-.001);ov.classList.add('done');if(rec&&rec.state==='recording')rec.stop();if(master)master.gain.setValueAtTime(0,now());return}frame(tm);raf=requestAnimationFrame(loop)}
+  function play(){cancelAnimationFrame(raf);newAudio();ov.classList.remove('done');t0=now()+.1;if(AC){master.gain.setValueAtTime(.6,t0);master.gain.setValueAtTime(.6,t0+total-2.5);master.gain.linearRampToValueAtTime(0.0001,t0+total);playLullaby(AC,master,t0,total)}raf=requestAnimationFrame(loop)}
+  function close(){closed=true;cancelAnimationFrame(raf);try{rec&&rec.state==='recording'&&rec.stop()}catch(e){}try{AC&&AC.close()}catch(e){}ov.remove();document.body.style.overflow=''}
+  ov.querySelector('.rc-x').onclick=close;
+  cv.onclick=()=>{if(!AC||ov.classList.contains('done')||rec)return;if(AC.state==='running'){AC.suspend();hint.textContent=t('Jeda')+' · '+t('Tekan skrin untuk jeda')}else{AC.resume();hint.textContent=t('Tekan skrin untuk jeda')}};
+  ov.querySelector('[data-rc="play"]').onclick=play;
+  const muteBtn=ov.querySelector('[data-rc="mute"]');muteBtn.onclick=()=>{muted=!muted;if(speaker)speaker.gain.value=muted?0:1;muteBtn.textContent=muted?t('Bunyi: Tutup'):t('Bunyi: Hidup')};
+  ov.querySelector('[data-rc="save"]').onclick=()=>{
+    const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+    const type=window.MediaRecorder&&cv.captureStream?types.find(x=>MediaRecorder.isTypeSupported(x)):null;
+    if(!type)return toast(t('Telefon ini tak dapat simpan video. Recap masih boleh ditonton dalam app.'));
+    play();const tracks=[...cv.captureStream(30).getVideoTracks()];
+    if(AC){const dest=AC.createMediaStreamDestination();master._lp.connect(dest);tracks.push(...dest.stream.getAudioTracks())}
+    const chunks=[];try{rec=new MediaRecorder(new MediaStream(tracks),{mimeType:type,videoBitsPerSecond:4e6})}catch(e){rec=null;return toast(t('Telefon ini tak dapat simpan video. Recap masih boleh ditonton dalam app.'))}
+    ov.classList.add('recording');const tick=setInterval(()=>{hint.textContent=t('Sedang buat video… {s} saat lagi. Jangan tutup app.',{s:Math.max(0,Math.ceil(total-(now()-t0)))})},250);
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{clearInterval(tick);ov.classList.remove('recording');hint.textContent=t('Tekan skrin untuk jeda');const r=rec;rec=null;if(closed)return;const blob=new Blob(chunks,{type:r.mimeType||type});const ext=(r.mimeType||type).includes('mp4')?'mp4':'webm';
+      ov._lastVideo=blob;shareOrDownload(blob,`recap-${String(name).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'si-manja'}.${ext}`,blob.type).then(()=>toast(t('Video siap!')))};
+    rec.start(500);
+  };
+  play();
+}
+
+/* ---------- baby profiles ---------- */
+function babyFields(b){return `<div class="field"><span>${t('Gambar si kecil')}</span><div class="photo round" id="f_photo_box"><img src="${b.photo||'icon.svg'}" alt=""></div><input type="file" accept="image/*" id="f_photo_file" hidden><input type="hidden" id="f_photo" value=""><p class="center small-note" style="margin-top:8px">${b.photo?t('Tekan gambar untuk tukar'):t('Tekan untuk letak gambar si kecil')}</p>${b.photo?`<p class="center" style="margin-top:2px"><button type="button" class="link plain" id="rmPhoto">${t('Buang gambar')}</button></p>`:''}</div>`
+  +fieldHTML({k:'name',label:'Nama si kecil',type:'text',ph:'cth: Khayla',maxlen:40},b.name)+fieldHTML({k:'dob',label:'Tarikh lahir',type:'date'},b.dob)+fieldHTML({k:'sex',label:'Jantina',type:'choice',options:['Lelaki','Perempuan']},b.sex)}
+function wireBaby(root,b){wireForm(root);if(b?.photo)$('#f_photo').value=b.photo;$('#f_dob').max=todayISO();$('#rmPhoto')?.addEventListener('click',()=>{$('#f_photo').value='';$('#f_photo_box').innerHTML='<img src="icon.svg" alt="">';$('#rmPhoto').parentElement.remove()})}
+function readBaby(){return {name:$('#f_name').value.trim(),dob:$('#f_dob').value,sex:$('#f_sex').value,photo:$('#f_photo').value||''}}
+function babySheet(id){
+  const b=S.babies.find(x=>x.id===id),isNew=!b;
+  if(isNew&&S.babies.length>=1&&!PRO)return paywall();
+  openSheet(`${headPlain(isNew?t('Tambah si kecil'):t('Ubah profil'))}<form id="bf">${babyFields(b||{})}<button class="btn block">${t('Simpan')}</button>${!isNew?`<button type="button" class="btn danger block" data-delb>${t('Padam profil ini')}</button>`:''}</form>`,sh=>{
+    wireBaby(sh,b);
+    $('#bf').onsubmit=ev=>{ev.preventDefault();const v=readBaby();if(!v.name){$('#f_name').focus();return toast(t('Masukkan nama dulu'))}if(v.dob&&v.dob>todayISO())return toast(t('Tarikh lahir tak boleh selepas hari ini'));if(v.photo&&v.photo!==b?.photo)S.photosSinceBackup=(S.photosSinceBackup||0)+1;
+      if(isNew){const nb={id:uid(),...v};S.babies.push(nb);S.active=nb.id}else{Object.assign(b,v);delete b.avatar}save();closeSheet();render();toast(isNew?t('Profil ditambah'):t('Disimpan'))};
+    sh.querySelector('[data-delb]')?.addEventListener('click',()=>deleteBaby(b));
+  });
+}
+function deleteBaby(b){
+  if(!confirm(t('Padam profil {n} dan semua rekodnya?\nGambar, diari dan gigi {n} akan dipadam dari telefon ini.',{n:b.name})))return;
+  const snap={b:JSON.parse(JSON.stringify(b)),idx:S.babies.indexOf(b),entries:S.entries.filter(e=>e.b===b.id),teeth:S.teeth[b.id],timers:S.timers[b.id],monthly:S.monthly[b.id],active:S.active};
+  S.babies=S.babies.filter(x=>x.id!==b.id);S.entries=S.entries.filter(e=>e.b!==b.id);delete S.teeth[b.id];delete S.timers[b.id];delete S.monthly[b.id];
+  if(S.babies.length)S.active=S.babies[0].id;else{S.active=null;tab='home'}
+  save();closeSheet();render();
+  toast(t('Profil dipadam'),t('Batal'),()=>{S.babies.splice(snap.idx,0,snap.b);S.entries.push(...snap.entries);if(snap.teeth)S.teeth[snap.b.id]=snap.teeth;if(snap.timers)S.timers[snap.b.id]=snap.timers;if(snap.monthly)S.monthly[snap.b.id]=snap.monthly;S.active=snap.active;save();render()});
+}
+function babyMenu(){
+  openSheet(`${headPlain(t('Tukar si kecil'))}${S.babies.map(b=>`<div class="babyrow">${avatarHTML(b,'sm')}<span class="txt"><b>${esc(b.name)}</b><small>${ageText(b.dob)}</small></span>${b.id===S.active?`<span class="tag">${t('Aktif')}</span>`:`<button class="btn small soft" data-act="setBaby" data-id="${b.id}">${t('Pilih')}</button>`}</div>`).join('')}<button class="btn soft block" data-act="addBaby">${t('+ Tambah anak')}${PRO?'':' 🔒'}</button>`);
+}
+
+/* ---------- feature picker ---------- */
+function featuresSheet(){
+  openSheet(`${headPlain(t('Pilih feature'))}<p class="muted" style="margin:-6px 2px 12px">${t('Hidupkan yang anda guna sahaja. Susun ikut suka dengan ↑ ↓.')}</p>
+    ${S.features.map((f,i)=>{const F=FMAP[f.k];return `<div class="frow"><span class="ic">${F.emoji}</span><span class="txt"><b>${t(F.label)}${F.pro&&!PRO?' 🔒':''}</b><small>${t(F.desc)}</small></span><button class="mv" data-mv="${i}" data-dir="-1" ${i===0?'disabled':''} aria-label="${t('Naik')}">↑</button><button class="mv" data-mv="${i}" data-dir="1" ${i===S.features.length-1?'disabled':''} aria-label="${t('Turun')}">↓</button><label class="sw"><input type="checkbox" data-tg="${i}" ${f.on?'checked':''} aria-label="${esc(t(F.label))}"><i></i></label></div>`}).join('')}
+    <button class="btn block" data-act="closeSheet">${t('Siap')}</button>`,sh=>{
+    $$('[data-tg]',sh).forEach(c=>c.onchange=()=>{S.features[+c.dataset.tg].on=c.checked;save();render()});
+    $$('[data-mv]',sh).forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.mv,j=i+(+btn.dataset.dir);[S.features[i],S.features[j]]=[S.features[j],S.features[i]];save();render();const y=$('#sheet').scrollTop;featuresSheet();$('#sheet').scrollTop=y});
+  });
+}
+
+/* ---------- backup ---------- */
+async function shareOrDownload(content,name,type){
+  const file=new File([content],name,{type});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}}catch(e){if(e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true;
+}
+async function doBackup(){
+  const ok=await shareOrDownload(JSON.stringify({app:'simanja',v:1,at:Date.now(),state:S}),`si-manja-backup-${todayISO()}.json`,'application/json');
+  if(ok){S.lastBackup=Date.now();S.photosSinceBackup=0;save();render();toast(t('Backup siap. Simpan fail ni di tempat selamat (Google Drive / iCloud)'))}
+}
+function doCSV(){
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,f=ms=>ms?toLocalInput(ms).replace('T',' '):'';
+  const rows=[[t('Anak'),t('Jenis rekod'),t('Mula'),t('Tamat'),t('Butiran'),t('Nota')]];
+  S.entries.slice().sort((a,b)=>a.t-b.t).forEach(e=>{const b=S.babies.find(x=>x.id===e.b);rows.push([b?.name,FMAP[e.k]?t(FMAP[e.k].label):e.k,f(e.t),f(e.end),describe(e),e.note])});
+  shareOrDownload('\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),`si-manja-${todayISO()}.csv`,'text/csv');
+}
+$('#restoreFile').addEventListener('change',async ev=>{
+  const file=ev.target.files[0];ev.target.value='';if(!file)return;
+  try{const obj=JSON.parse(await file.text()),st=obj.state||obj;if(!Array.isArray(st.babies)||!Array.isArray(st.entries))throw 0;
+    if(!confirm(t('Pulihkan backup ini? ({b} anak, {e} rekod)\nData sedia ada dalam telefon ini akan diganti.',{b:st.babies.length,e:st.entries.length})))return;
+    S=migrate(st);save();applyLook();await checkPro();tab='home';render();toast(t('Backup dipulihkan'));askPersist();
+  }catch(e){toast(t('Fail ini bukan backup Si Manja yang sah'))}
+});
+
+/* ---------- PDF report (print to PDF) ---------- */
+function reportSheet(){
+  if(!PRO)return paywall();
+  openSheet(`${headPlain(t('Laporan PDF'))}<p class="small-note" style="margin-bottom:14px">${t('Pilih tempoh laporan. Selepas itu, pilih “Save as PDF” atau “Simpan sebagai PDF” pada skrin cetak.')}</p>
+    <div class="pills" id="rp" style="margin-bottom:14px">${[[7,'7 hari'],[30,'30 hari'],[90,'3 bulan']].map(([n,l],i)=>`<button class="pill ${i===0?'on':''}" data-n="${n}">${t(l)}</button>`).join('')}</div>
+    <div class="row2"><label class="field"><span>${t('Dari')}</span><input id="r_from" type="date" value="${isoDate(Date.now()-6*DAY)}"></label><label class="field"><span>${t('Hingga')}</span><input id="r_to" type="date" value="${todayISO()}"></label></div>
+    <button class="btn block" id="rGo">${t('Buat laporan')}</button>`,sh=>{
+    $$('#rp .pill',sh).forEach(p=>p.onclick=()=>{$$('#rp .pill',sh).forEach(x=>x.classList.remove('on'));p.classList.add('on');$('#r_from').value=isoDate(Date.now()-(+p.dataset.n-1)*DAY);$('#r_to').value=todayISO()});
+    $('#rGo').onclick=()=>{const a=new Date($('#r_from').value+'T00:00').getTime(),z=new Date($('#r_to').value+'T00:00').getTime()+DAY;if(!a||!z||z<=a)return toast(t('Masa tamat mesti selepas masa mula'));buildReport(a,z);closeSheet();
+      if(typeof window.print!=='function')return toast(t('Cetak tak disokong di sini. Buka Si Manja dalam Safari atau Chrome.'));setTimeout(()=>window.print(),350)};
+  });
+}
+function buildReport(a,z){
+  const b=baby(),E=S.entries.filter(e=>e.b===b.id&&e.t>=a&&e.t<z).sort((x,y)=>x.t-y.t);
+  const rows=[];for(let d=a;d<z;d=startOfDay(d+DAY+2*HOUR)){const dz=startOfDay(d+DAY+2*HOUR),de=E.filter(e=>e.t>=d&&e.t<dz);
+    const wet=de.filter(e=>e.k==='diaper'&&(e.d.kind==='Basah'||e.d.kind==='Dua-dua')).length,dirty=de.filter(e=>e.k==='diaper'&&(e.d.kind==='Kotor'||e.d.kind==='Dua-dua')).length;
+    rows.push(`<tr><td>${shortDate(d)}</td><td>${de.filter(e=>e.k==='feed').length}</td><td>${de.filter(e=>e.k==='bottle').reduce((s,e)=>s+(+e.d.ml||0),0)}</td><td>${wet} / ${dirty}</td><td>${(sleepInRange(b.id,d,dz)/HOUR).toFixed(1)}</td></tr>`)}
+  const list=ks=>{const L=E.filter(e=>ks.includes(e.k));return L.length?`<table><tr><th>${t('Tarikh')}</th><th>${t('Jenis rekod')}</th><th>${t('Butiran')}</th><th>${t('Nota')}</th></tr>${L.map(e=>`<tr><td>${shortDate(e.t)}, ${fmtTime(e.t)}</td><td>${t(FMAP[e.k].label)}</td><td>${esc(describe(e))}</td><td>${esc(e.note||'')}</td></tr>`).join('')}</table>`:`<p>${t('Tiada rekod dalam tempoh ini.')}</p>`};
+  $('#print').innerHTML=`<div class="rh"><img src="icon-192.png" alt=""><div><h1>${t('Laporan untuk doktor')}</h1><p>Si Manja by GetKanaya</p></div></div>
+   <div class="meta"><div><b>${t('Nama')}:</b> ${esc(b.name)}</div><div><b>${t('Tarikh lahir')}:</b> ${b.dob?longDate(new Date(b.dob+'T00:00').getTime()):'-'}</div><div><b>${t('Umur')}:</b> ${ageText(b.dob)||'-'}</div><div><b>${t('Tempoh')}:</b> ${longDate(a)} – ${longDate(z-DAY)}</div></div>
+   <h2>${t('Ringkasan harian')}</h2><table><tr><th>${t('Tarikh')}</th><th>${t('Susu badan (kali)')}</th><th>${t('Botol (ml)')}</th><th>${t('Lampin (basah/kotor)')}</th><th>${t('Tidur (jam)')}</th></tr>${rows.join('')}</table>
+   <h2>${t('Kesihatan')}</h2>${list(['temp','med','vaccine','doctor'])}
+   <h2>${t('Tumbesaran')}</h2>${list(['growth'])}
+   <h2>${t('Nota')}</h2>${list(['note','mood','solid'])}
+   <p class="foot">${t('Dijana oleh Si Manja by GetKanaya pada {d}. Catatan ibu bapa, bukan dokumen perubatan.',{d:longDate(Date.now())})}</p>`;
+}
+
+/* ---------- help ---------- */
+function helpSheet(){
+  const q=(title,body,open)=>`<details ${open?'open':''}><summary>${title}</summary><div class="ans">${body}</div></details>`;
+  const ol=a=>`<ol>${a.map(x=>`<li>${t(x)}</li>`).join('')}</ol>`;
+  const mail=CONTACT_EMAIL.includes('contoh.com')?'':`<a href="mailto:${CONTACT_EMAIL}" style="color:inherit;font-weight:800">${CONTACT_EMAIL}</a>`;
+  openSheet(`${headPlain(t('Bantuan & Soalan Lazim'))}
+   ${q(t('Di mana data anak saya disimpan?'),`<p>${t('Semua rekod dan gambar disimpan <b>dalam telefon anda sahaja</b>. Si Manja tiada akaun, tiada server dan tiada pangkalan data. Kami di GetKanaya tidak boleh lihat, simpan atau jual data anak anda.')}</p><p>${t('Kalau anda beli Premium, kami cuma terima email anda untuk hantar kod Premium.')}</p>`,true)}
+   ${q(t('Cara pasang di iPhone'),ol(['Buka Si Manja dalam <b>Safari</b>.','Tekan butang <b>Kongsi</b> ⬆️ di bawah.','Pilih <b>Add to Home Screen</b>, kemudian tekan <b>Add</b>.','Buka Si Manja dari ikon di skrin utama mulai sekarang.']))}
+   ${q(t('Cara pasang di Android'),ol(['Buka Si Manja dalam <b>Chrome</b>.','Tekan menu <b>⋮</b> di atas kanan.','Pilih <b>Install app</b> atau <b>Add to Home screen</b>.','Buka Si Manja dari ikon di skrin utama mulai sekarang.']))}
+   ${q(t('Kenapa perlu backup? Bagaimana caranya?'),`<p>${t('Data boleh hilang kalau anda padam app, kosongkan data pelayar (“Clear history”), atau tukar/rosak telefon. Di iPhone, kalau Si Manja tidak dipasang di skrin utama dan tidak dibuka lebih kurang 7 hari, Safari mungkin padam datanya.')}</p>${ol(['Pergi ke <b>Tetapan → Simpan backup</b>.','Simpan fail backup di Google Drive, iCloud, atau hantar ke WhatsApp diri sendiri.','Untuk pulih: <b>Tetapan → Pulihkan dari backup</b>, kemudian pilih fail itu.'])}`)}
+   ${q(t('Di mana gambar disimpan?'),`<p>${t('Gambar disimpan dalam Si Manja (dalam telefon), sebagai salinan yang dikecilkan. Gambar asal dalam Gallery anda tidak diubah. Tekan “Simpan ke Gallery” untuk simpan salinan dari Si Manja.')}</p>`)}
+   ${q(t('Boleh suami / penjaga guna di telefon lain?'),`<p>${t('Data tidak disegerakkan antara telefon kerana tiada server. Anda boleh pulihkan backup ke telefon lain, tetapi rekod selepas itu tidak akan bergabung secara automatik.')}</p>`)}
+   ${q(t('Bagaimana anggaran ini dikira?'),`<p>${t('Si Manja ambil masa baby bangun dari rekod tidur terakhir, kemudian tambah julat “masa jaga” yang biasa untuk umur baby.')}</p><p>${t('Ini anggaran umum sahaja. Setiap bayi berbeza, jadi ikut tanda mengantuk si kecil (menguap, gosok mata, meragam). Bukan nasihat perubatan.')}</p>`)}
+   ${q(t('Bagaimana Gambar Bulanan dan Recap berfungsi?'),`<p>${t('Setiap kali si kecil cukup bulan, Si Manja akan ingatkan anda untuk ambil satu gambar. Gambar disimpan dalam album 12 bulan. Recap (Premium) memainkan semua gambar dengan muzik lullaby original, dan boleh disimpan sebagai video.')}</p>`)}
+   ${q(t('Bagaimana buat laporan PDF?'),`<p>${t('Pergi ke <b>Tetapan → Laporan PDF untuk doktor</b> (Premium), pilih tarikh, kemudian pilih “Save as PDF” atau kongsi ke printer.')}</p>`)}
+   ${q(t('Apa ada dalam Premium? Bagaimana beli?'),`<p>${t('Premium {p}, sekali bayar untuk seumur hidup. Bayar melalui DuitNow QR, kemudian email resit kepada kami. Kami balas dengan kod dalam masa {h} jam.',{p:PRICE,h:SUPPORT_HOURS})}</p><ul>${PRO_LIST.map(l=>`<li>${t(l)}</li>`).join('')}</ul><p>${t('Tukar telefon: masukkan email dan kod yang sama, atau pulihkan backup (Premium ikut sekali).')}</p>`)}
+   ${q(t('Adakah Si Manja nasihat perubatan?'),`<p>${t('Tidak. Si Manja ialah catatan peribadi ibu bapa. Anggaran dan graf hanya untuk rujukan. Jika risau tentang kesihatan si kecil, hubungi doktor.')}</p>`)}
+   ${mail?q(t('Hubungi kami'),`<p>${t('Ada soalan atau cadangan? Email kami di')} ${mail}</p>`):''}`);
+}
+
+/* ---------- look (theme + language) ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyLook(){
+  const r=document.documentElement,dark=S.mode==='dark'||(S.mode==='auto'&&mq.matches);
+  r.dataset.style=S.style;if(dark)r.dataset.dark='1';else delete r.dataset.dark;r.lang=S.lang;LANG=S.lang;
+  const bg=getComputedStyle(r).getPropertyValue('--bg').trim();$('meta[name=theme-color]').setAttribute('content',bg||'#FFF8F3');
+  try{localStorage.setItem('simanja-look',JSON.stringify({style:S.style,mode:S.mode,lang:S.lang}))}catch(e){}
+}
+mq.addEventListener?.('change',()=>{if(S){applyLook();render()}});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(S&&tab==='home')render()});
+
+/* ---------- screens ---------- */
+function greeting(){const h=new Date().getHours();if(h<5)return t('Berjaga malam? Ibu kuat, ibu hebat.');if(h<12)return t('Selamat pagi');if(h<14)return t('Selamat tengah hari');if(h<19)return t('Selamat petang');return t('Selamat malam')}
+function renderNav(){$('#nav').innerHTML=[['home','🏠','Hari Ini'],['diary','📖','Diari'],['stats','📊','Ringkasan'],['settings','⚙️','Tetapan']].map(([k,e,l])=>`<button data-act="tab" data-tab="${k}" class="${tab===k?'on':''}"><span>${e}</span>${t(l)}</button>`).join('')}
+function renderHome(){
+  const b=baby(),T=timers();
+  const lastFeed=myEntries(['feed','bottle'])[0],lastDiaper=myEntries('diaper')[0];
+  const t0=startOfDay(Date.now()),todayE=S.entries.filter(e=>e.b===b.id&&e.t>=t0);
+  const feeds=todayE.filter(e=>e.k==='feed'||e.k==='bottle').length,diapers=todayE.filter(e=>e.k==='diaper').length;
+  const ml=todayE.filter(e=>e.k==='bottle').reduce((s,e)=>s+(+e.d.ml||0),0);
+  const feedDetail=lastFeed?(lastFeed.k==='bottle'?t('Botol {n} ml',{n:lastFeed.d.ml||''}):(lastFeed.d.last?t('Habis {s}',{s:t(lastFeed.d.last==='L'?'kiri':'kanan')}):t('Susu Badan'))):t('Belum ada');
+  let run='';
+  if(T.feed)run+=`<button class="run" data-act="feature" data-k="feed"><span class="ic">🤱</span><span><b>${t('Sedang menyusu')}</b><small>${T.feed.side==='L'?t('Sebelah kiri'):T.feed.side==='R'?t('Sebelah kanan'):t('Rehat sekejap')}</small></span><span class="clock" data-feedclock>${fmtClock(feedTotal(T.feed))}</span></button>`;
+  ['sleep','tummy'].forEach(k=>{if(T[k]){const F=FMAP[k];run+=`<button class="run" data-act="feature" data-k="${k}"><span class="ic">${F.emoji}</span><span><b>${k==='sleep'?t('Sedang tidur'):t('Sedang meniarap')}</b><small>${t('Mula {t}',{t:fmtTime(T[k].start)})}</small></span><span class="clock" data-since="${T[k].start}">${fmtClock(Date.now()-T[k].start)}</span></button>`}});
+  const tiles=S.features.filter(f=>f.on).map(f=>{const F=FMAP[f.k],running=(F.kind==='timer'&&T[f.k])||(f.k==='feed'&&T.feed);return `<button class="tile ${running?'running':''}" data-act="feature" data-k="${F.k}"><span class="ic">${F.emoji}</span><span class="lbl">${t(F.label)}</span>${F.pro&&!PRO?'<span class="lock">🔒</span>':''}</button>`}).join('');
+  let notices='';
+  if(!isStandalone()&&!S.hideInstall){
+    const how=deferredPrompt?'':isIOS?t('Dalam Safari, tekan butang Kongsi ⬆️ kemudian pilih “Add to Home Screen”.'):t('Buka menu ⋮ pelayar, kemudian pilih “Install app” atau “Add to Home screen”.');
+    notices+=`<div class="notice"><div><b>${t('Letak Si Manja di skrin utama')}</b><p>${how||t('Buka terus macam app biasa, boleh guna tanpa internet.')}</p><div class="acts">${deferredPrompt?`<button class="btn small" data-act="install">${t('Pasang')}</button>`:''}<button class="btn small soft" data-act="hideInstall" style="background:var(--card)">${t('Nanti')}</button></div></div></div>`;
+  }
+  if((S.photosSinceBackup||0)>=10){
+    notices+=`<div class="notice"><div><b>${t('{n} gambar baru belum di-backup',{n:S.photosSinceBackup})}</b><p>${t('Gambar hanya ada dalam telefon ini. Buat backup supaya gambar si kecil selamat.')}</p><div class="acts"><button class="btn small" data-act="backup">${t('Backup sekarang')}</button></div></div></div>`;
+  }else if(S.entries.length>=15&&Date.now()-S.lastBackup>7*DAY){
+    notices+=`<div class="notice"><div><b>${S.lastBackup?t('Dah seminggu tak backup'):t('Jom buat backup pertama')}</b><p>${t('Data hanya ada dalam telefon ini. Backup supaya kenangan si kecil tak hilang kalau tukar atau rosak telefon.')}</p><div class="acts"><button class="btn small" data-act="backup">${t('Backup sekarang')}</button></div></div></div>`;
+  }
+  $('#app').innerHTML=`<p class="greet">${greeting()}</p>
+   <section class="hero">${avatarHTML(b,'','data-act="editBaby" data-id="'+b.id+'" role="button" aria-label="'+esc(t('Ubah profil'))+'"')}<div class="hn"><h1>${esc(b.name)}</h1><p>${ageText(b.dob)||'&nbsp;'}</p></div><button class="chip" data-act="babyMenu">${S.babies.length>1?t('Tukar'):t('+ Anak')}</button></section>
+   ${run}
+   ${monthlyCardHTML()}
+   <div class="stats3">
+     <div class="stat"><small>${t('Susu terakhir')}</small><b ${lastFeed&&!T.feed?`data-ago="${lastFeed.end||lastFeed.t}"`:''}>${T.feed?t('Sedang…'):lastFeed?ago(lastFeed.end||lastFeed.t):'—'}</b><span>${T.feed?t('menyusu'):feedDetail}</span></div>
+     <div class="stat"><small>${t('Lampin terakhir')}</small><b ${lastDiaper?`data-ago="${lastDiaper.t}"`:''}>${lastDiaper?ago(lastDiaper.t):'—'}</b><span>${lastDiaper?esc(t(lastDiaper.d.kind||'')):t('Belum ada')}</span></div>
+     <div class="stat"><small>${t('Tidur hari ini')}</small><b>${fmtDur(sleepInRange(b.id,t0,t0+DAY)).replace('<1m','0m')}</b><span>${T.sleep?t('sedang tidur'):t('jumlah')}</span></div>
+   </div>
+   ${estHTML()}
+   <p class="todayline">${t('Hari ini: <b>{f}</b> kali susu · <b>{d}</b> lampin',{f:feeds,d:diapers})}${ml?t(' · <b>{m}</b> ml botol',{m:ml}):''}</p>
+   <div class="sec-title"><h2>${t('Rekod sekarang')}</h2><button class="link" data-act="features">${t('Susun')}</button></div>
+   <div class="grid">${tiles}<button class="tile add" data-act="features"><span class="ic">＋</span><span class="lbl">${t('Pilih feature')}</span></button></div>
+   ${notices}`;
+}
+function renderDiary(){
+  const b=baby(),all=S.entries.filter(e=>e.b===b.id);
+  let E=diaryFilter==='all'?all:all.filter(e=>e.k===diaryFilter);E.sort((x,y)=>y.t-x.t);
+  const total=E.length;E=E.slice(0,diaryLimit);
+  const kinds=FEATURES.filter(F=>all.some(e=>e.k===F.k));
+  let html=`<h1 class="page-title">${t('Diari {n}',{n:esc(b.name)})}</h1>`;
+  if(kinds.length)html+=`<div class="filters"><button class="pill ${diaryFilter==='all'?'on':''}" data-act="filter" data-k="all">${t('Semua')}</button>${kinds.map(F=>`<button class="pill ${diaryFilter===F.k?'on':''}" data-act="filter" data-k="${F.k}">${t(F.label)}</button>`).join('')}</div>`;
+  if(!E.length)html+=`<div class="empty"><div>📖</div>${t('Belum ada rekod lagi.<br>Tekan feature di “Hari Ini” untuk mula.')}</div>`;
+  let lastDay='';
+  E.forEach(e=>{const F=FMAP[e.k];if(!F)return;const dl=dayLabel(e.t);if(dl!==lastDay){html+=`<div class="day">${dl}</div>`;lastDay=dl}
+    const desc=describe(e),note=e.note?esc(e.note):'';
+    html+=`<button class="item" data-act="edit" data-id="${e.id}"><span class="ic">${F.emoji}</span><span class="txt"><b>${t(F.label)}</b><small>${esc(desc)}${desc&&note?' · ':''}${note}</small></span>${e.d?.photo?`<img class="thumb" src="${e.d.photo}" alt="">`:''}<time>${fmtTime(e.t)}</time></button>`});
+  if(total>diaryLimit)html+=`<button class="btn soft block" data-act="more">${t('Tunjuk lagi')}</button>`;
+  $('#app').innerHTML=html;
+}
+function barChart(vals,labels,fmt=v=>v){
+  const max=Math.max(1,...vals),W=320,H=130,bw=W/vals.length,showV=vals.length<=10,step=Math.ceil(vals.length/6);
+  return `<svg viewBox="0 0 ${W} ${H+38}" class="chart">${vals.map((v,i)=>{const h=Math.max(v>0?5:2,v/max*H),x=i*bw+bw*.18,w=Math.max(1.5,bw*.64);const lab=(vals.length<=10||i%step===0)&&labels[i];return `<rect x="${x.toFixed(1)}" y="${(H-h+18).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(8,w/2).toFixed(1)}" fill="var(--acc)" opacity="${i===vals.length-1?1:.6}"/>${showV&&v?`<text x="${(x+w/2).toFixed(1)}" y="${(H-h+12).toFixed(1)}" text-anchor="middle" class="cv">${fmt(v)}</text>`:''}${lab?`<text x="${(x+w/2).toFixed(1)}" y="${H+34}" text-anchor="middle" class="cl">${labels[i]}</text>`:''}`}).join('')}</svg>`;
+}
+function lineChart(pts,unit){
+  const W=320,H=130,P=30,xs=pts.map(p=>p.t),ys=pts.map(p=>p.v),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pd=(y1-y0)*.25||.5;
+  const sx=v=>x1===x0?W/2:P+(v-x0)/(x1-x0)*(W-2*P),sy=v=>18+(1-(v-(y0-pd))/((y1+pd)-(y0-pd)))*H,lp=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H+38}" class="chart"><path d="${pts.map((p,i)=>`${i?'L':'M'}${sx(p.t).toFixed(1)} ${sy(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${sx(p.t).toFixed(1)}" cy="${sy(p.v).toFixed(1)}" r="5.5" fill="var(--card)" stroke="var(--acc)" stroke-width="3"/>`).join('')}<text x="${Math.min(W-24,Math.max(24,sx(lp.t))).toFixed(1)}" y="${(sy(lp.v)-12).toFixed(1)}" text-anchor="middle" class="cv">${lp.v} ${unit}</text><text x="${P}" y="${H+34}" class="cl" text-anchor="middle">${shortDate(x0)}</text>${x1!==x0?`<text x="${W-P}" y="${H+34}" text-anchor="middle" class="cl">${shortDate(x1)}</text>`:''}</svg>`;
+}
+function renderStats(){
+  const b=baby(),t0=startOfDay(Date.now()),N=PRO?statsRange:7,days=[];
+  for(let i=N-1;i>=0;i--){const a=startOfDay(t0-i*DAY+2*HOUR);days.push({a,z:startOfDay(a+DAY+2*HOUR),l:N===7?(i===0?t('Hari ini'):DAYS[LANG][new Date(a).getDay()].slice(0,3)):shortDate(a)})}
+  const E=S.entries.filter(e=>e.b===b.id),L=days.map(d=>d.l),inD=(e,d)=>e.t>=d.a&&e.t<d.z;
+  const feedV=days.map(d=>E.filter(e=>(e.k==='feed'||e.k==='bottle')&&inD(e,d)).length);
+  const diapV=days.map(d=>E.filter(e=>e.k==='diaper'&&inD(e,d)).length);
+  const sleepV=days.map(d=>+(sleepInRange(b.id,d.a,d.z)/HOUR).toFixed(1));
+  const mlV=days.map(d=>E.filter(e=>e.k==='bottle'&&inD(e,d)).reduce((s,e)=>s+(+e.d.ml||0),0));
+  const pumpV=days.map(d=>E.filter(e=>e.k==='pump'&&inD(e,d)).reduce((s,e)=>s+(+e.d.L||0)+(+e.d.R||0),0));
+  const avg=v=>{const n=v.filter(x=>x>0).length;return n?(v.reduce((s,x)=>s+x,0)/n):0};
+  const fx=n=>Number.isInteger(n)?n:n.toFixed(1);
+  const card=(ti,a,ch)=>`<div class="card"><h2>${ti}</h2><p class="avg">${a}</p>${ch}</div>`;
+  const w=E.filter(e=>e.k==='growth'&&e.d.kg).sort((x,y)=>x.t-y.t).map(e=>({t:e.t,v:+e.d.kg}));
+  const h=E.filter(e=>e.k==='growth'&&e.d.cm).sort((x,y)=>x.t-y.t).map(e=>({t:e.t,v:+e.d.cm}));
+  let html=`<h1 class="page-title" style="margin-bottom:4px">${t('Ringkasan')}</h1><p class="muted" style="margin:0 4px 10px;font-weight:700">${t('{n} hari terakhir · {b}',{n:N,b:esc(b.name)})}</p>
+   <div class="pills" style="margin-bottom:14px">${[[7,'7 hari'],[30,'30 hari'],[90,'3 bulan']].map(([n,l])=>`<button class="pill ${N===n?'on':''}" data-act="range" data-n="${n}">${t(l)}${n>7&&!PRO?' 🔒':''}</button>`).join('')}</div>`;
+  if(!E.length)html+=`<div class="empty"><div>📊</div>${t('Graf akan muncul bila ada rekod.')}</div>`;
+  else{
+    html+=card(t('Susu (kali)'),t('Purata <b>{n}</b> kali sehari',{n:fx(avg(feedV))}),barChart(feedV,L));
+    html+=card(t('Tidur (jam)'),t('Purata <b>{n}</b> jam sehari',{n:fx(avg(sleepV))}),barChart(sleepV,L));
+    html+=card(t('Lampin (bilangan)'),t('Purata <b>{n}</b> lampin sehari',{n:fx(avg(diapV))}),barChart(diapV,L));
+    if(mlV.some(Boolean))html+=card(t('Botol (ml sehari)'),t('Purata <b>{n}</b> ml sehari',{n:Math.round(avg(mlV))}),barChart(mlV,L));
+    if(pumpV.some(Boolean))html+=card(t('Hasil pam (ml)'),t('Purata <b>{n}</b> ml sehari',{n:Math.round(avg(pumpV))}),barChart(pumpV,L));
+    if(w.length||h.length){
+      if(!PRO)html+=`<div class="card"><h2>${t('Graf berat')} · ${t('Graf panjang')}</h2><div class="locked"><div style="font-size:30px">🔒</div><p>${t('Graf tumbesaran ialah feature Premium.')}</p><button class="btn small" data-act="paywall">${t('Buka dengan Premium')}</button></div></div>`;
+      else{
+        if(w.length){const dlt=w[w.length-1].v-w[0].v;html+=card(t('Graf berat'),t('Terkini <b>{v}</b>',{v:w[w.length-1].v+' kg'})+(w.length>1?t(' · {d} sejak {s}',{d:(dlt>=0?'+':'')+dlt.toFixed(2)+' kg',s:shortDate(w[0].t)}):''),lineChart(w,'kg'))}
+        if(h.length)html+=card(t('Graf panjang'),t('Terkini <b>{v}</b>',{v:h[h.length-1].v+' cm'}),lineChart(h,'cm'));
+      }
+    }
+    html+=`<p class="small-note center" style="margin-top:6px">${t('Graf ini untuk rujukan sendiri, bukan diagnosis. Rujuk doktor jika ada kebimbangan.')}</p>`;
+  }
+  $('#app').innerHTML=html;
+}
+function renderSettings(){
+  const daysSince=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/DAY):null;
+  $('#app').innerHTML=`<h1 class="page-title">${t('Tetapan')}</h1>
+  <div class="card">${PRO?`<h2>${t('Premium aktif')}</h2><p class="small-note">${t('Premium dibeli dengan {e}',{e:esc(S.pro.email)})}. ${t('Terima kasih kerana menyokong Si Manja!')}</p>`
+    :`<button class="row" data-act="paywall" style="border:0;padding:4px 0"><span class="grow">${t('Dapatkan Premium')} <span class="pro-badge">${PRICE}</span></span><span class="arrow">›</span></button>`}</div>
+  <div class="card"><h2>${t('Si kecil')}</h2>${S.babies.map(b=>`<div class="babyrow">${avatarHTML(b,'sm')}<span class="txt"><b>${esc(b.name)}</b><small>${ageText(b.dob)}</small></span>${b.id===S.active?`<span class="tag">${t('Aktif')}</span>`:`<button class="btn small soft" data-act="setBaby" data-id="${b.id}">${t('Pilih')}</button>`}<button class="btn small ghost" data-act="editBaby" data-id="${b.id}">${t('Ubah')}</button></div>`).join('')}<button class="btn soft block" data-act="addBaby">${t('+ Tambah anak')}${PRO?'':' 🔒'}</button></div>
+  <div class="card" style="padding-top:4px;padding-bottom:4px">
+    <button class="row" data-act="features"><span class="grow">${t('Pilih & susun feature')}</span><span class="arrow">›</span></button>
+    <button class="row" data-act="report"><span class="grow">${t('Laporan PDF untuk doktor')}${PRO?'':' 🔒'}</span><span class="arrow">›</span></button>
+    <button class="row" data-act="help"><span class="grow">${t('Bantuan & Soalan Lazim')}</span><span class="arrow">›</span></button>
+  </div>
+  <div class="card"><h2>${t('Bahasa')}</h2><div class="pills" style="margin-top:8px">${[['ms','Bahasa Melayu'],['en','English']].map(([v,l])=>`<button class="pill ${S.lang===v?'on':''}" data-act="lang" data-v="${v}">${l}</button>`).join('')}</div></div>
+  <div class="card"><h2>${t('Tema')}</h2><p class="small-note">${t('Gaya warna')}</p>
+    <div class="swatches">${STYLES.map(([k,l,c])=>`<button class="swatch ${S.style===k?'on':''}" data-act="style" data-v="${k}"><i style="background:${c}"></i>${t(l)}</button>`).join('')}</div>
+    <p class="small-note">${t('Mod')} · ${t('Mod gelap lebih selesa masa menyusu tengah malam.')}</p>
+    <div class="pills" style="margin-top:8px">${[['light','Cerah'],['dark','Gelap'],['auto','Ikut telefon']].map(([v,l])=>`<button class="pill ${S.mode===v?'on':''}" data-act="mode" data-v="${v}">${t(l)}</button>`).join('')}</div></div>
+  <div class="card"><h2>${t('Data & backup')}</h2><p class="small-note">${t('Semua data disimpan <b>dalam telefon ini sahaja</b>. Tiada akaun, tiada server. Kalau padam app atau tukar telefon, data hilang, jadi buat backup selalu.')}</p>
+    <p class="small-note" style="margin-top:8px">${t('Backup terakhir: <b>{d}</b> · {n} rekod',{d:daysSince===null?t('belum pernah'):daysSince===0?t('Hari ini'):t('{n} hari lalu',{n:daysSince}),n:S.entries.length})}${persisted===true?t(' · storan dilindungi ✓'):''}</p>
+    <button class="btn block" data-act="backup">${t('Simpan backup')}</button>
+    <button class="btn soft block" data-act="restore">${t('Pulihkan dari backup')}</button>
+    <button class="btn ghost block" data-act="csv">${t('Export CSV (Excel)')}${PRO?'':' 🔒'}</button></div>
+  <div class="card"><button class="btn danger block" style="margin-top:0" data-act="wipe">${t('Padam semua data')}</button></div>
+  <div class="about"><img src="icon-192.png" alt=""><br><b style="color:var(--ink)">Si Manja</b> · v1.0<br>by GetKanaya<br><br>${t('Si Manja ialah alat catatan peribadi, bukan alat perubatan dan bukan pengganti nasihat doktor.')}</div>`;
+}
+function renderWelcome(){
+  $('#nav').hidden=true;
+  $('#app').innerHTML=`<div class="langtop">${[['ms','BM'],['en','EN']].map(([v,l])=>`<button class="pill ${S.lang===v?'on':''}" data-act="lang" data-v="${v}" style="padding:6px 12px;font-size:14px">${l}</button>`).join('')}</div>
+    <div class="welcome"><img class="logo" src="icon-512.png" alt="Si Manja"><h1>Si Manja</h1><p class="by">by GetKanaya</p>
+    <p class="lead">${t('Teman kecil untuk rekod susu, lampin, tidur dan detik manis si kecil. Semua data kekal dalam telefon anda.')}</p>
+    <form id="wf" class="card">${babyFields({})}<button class="btn block">${t('Mula')}</button></form>
+    <button class="link plain" data-act="restore">${t('Ada backup? Pulihkan di sini')}</button></div>`;
+  wireBaby($('#app'));
+  $('#wf').onsubmit=ev=>{ev.preventDefault();const v=readBaby();if(!v.name)return toast(t('Masukkan nama si kecil dulu'));const nb={id:uid(),...v};S.babies.push(nb);S.active=nb.id;if(v.photo)S.photosSinceBackup=1;save();askPersist();render()};
+}
+function render(){
+  LANG=S.lang;
+  if(!S.babies.length)return renderWelcome();
+  $('#nav').hidden=false;renderNav();
+  ({home:renderHome,diary:renderDiary,stats:renderStats,settings:renderSettings})[tab]();
+}
+
+/* ---------- actions ---------- */
+const ACT={
+  tab:el=>{tab=el.dataset.tab;diaryLimit=120;render();window.scrollTo(0,0)},
+  feature:el=>openFeature(el.dataset.k),
+  edit:el=>openEdit(el.dataset.id),
+  closeSheet:()=>closeSheet(),
+  babyMenu:()=>S.babies.length>1?babyMenu():babySheet(),
+  setBaby:el=>{S.active=el.dataset.id;save();closeSheet();render();toast(t('Kini: {n}',{n:baby().name}))},
+  addBaby:()=>babySheet(),
+  editBaby:el=>babySheet(el.dataset.id),
+  features:()=>featuresSheet(),
+  filter:el=>{diaryFilter=el.dataset.k;diaryLimit=120;render()},
+  more:()=>{diaryLimit+=120;render()},
+  range:el=>{const n=+el.dataset.n;if(n>7&&!PRO)return paywall();statsRange=n;render()},
+  style:el=>{S.style=el.dataset.v;applyLook();save();render()},
+  mode:el=>{S.mode=el.dataset.v;applyLook();save();render()},
+  lang:el=>{S.lang=el.dataset.v;applyLook();save();render()},
+  backup:()=>doBackup(),
+  restore:()=>$('#restoreFile').click(),
+  csv:()=>needPro(doCSV),
+  report:()=>reportSheet(),
+  help:()=>helpSheet(),
+  estInfo:()=>estInfo(),
+  recap:()=>openRecap(),
+  monthShot:el=>monthSheet(+el.dataset.m),
+  dismiss:el=>{S.dismiss[el.dataset.key]=1;save();render()},
+  paywall:()=>paywall(),
+  buy:()=>buySheet(),
+  enterCode:()=>codeSheet(),
+  mailReceipt:()=>mailReceipt(),
+  saveQR:async()=>{try{const r=await fetch('duitnow-qr.png');shareOrDownload(await r.blob(),'si-manja-duitnow-qr.png','image/png')}catch(e){}},
+  wipe:()=>{if(prompt(t('Ini akan padam SEMUA anak dan rekod dalam telefon ini. Taip PADAM untuk teruskan.'))!=='PADAM')return;const keep={lang:S.lang,style:S.style,mode:S.mode,pro:S.pro};S=Object.assign(defaultState(),keep);save();applyLook();tab='home';render();toast(t('Semua data dipadam'))},
+  install:async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;render()},
+  hideInstall:()=>{S.hideInstall=true;save();render()},
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el,e)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#recap'))$('#recap .rc-x').click();else closeSheet()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!$('#sheetWrap').classList.contains('open'))render()});
+
+/* ---------- live clocks ---------- */
+function tick(){
+  if(!S||!S.babies.length)return;const now=Date.now();
+  $$('[data-since]').forEach(el=>el.textContent=fmtClock(now-+el.dataset.since));
+  $$('[data-ago]').forEach(el=>el.textContent=ago(+el.dataset.ago));
+  $$('[data-awake]').forEach(el=>el.textContent=t('Berjaga {d}',{d:fmtDur(now-+el.dataset.awake)}));
+  const f=timers().feed;
+  if(f){$$('[data-feedclock]').forEach(el=>el.textContent=fmtClock(feedTotal(f)));$$('[data-feedl]').forEach(el=>el.textContent=fmtClock(sideMs(f,'L')));$$('[data-feedr]').forEach(el=>el.textContent=fmtClock(sideMs(f,'R')))}
+}
+
+/* ---------- start ---------- */
+async function checkPro(){PRO=false;if(S.pro?.email&&S.pro?.code){try{PRO=await verifyPro(S.pro.email,S.pro.code)}catch(e){PRO=false}}}
+(async function init(){
+  await store.init();
+  let saved=null;try{saved=await store.get('state')}catch(e){}
+  S=migrate(saved);applyLook();await checkPro();render();setInterval(tick,1000);
+  try{navigator.storage?.persisted?.().then(p=>{persisted=p;if(!p&&S.babies.length)askPersist()})}catch(e){}
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
